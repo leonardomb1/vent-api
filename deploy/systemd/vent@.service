@@ -1,0 +1,20 @@
+# One vent of the public API, named by its port on loopback (vent@50203); its
+# own options are in deploy/systemd/<port>.env. The admin and metrics addresses
+# belong to Docker networks, which may come up later than this at boot, so it
+# first waits for the ones in VENT_ADDRESSES, for as long as it takes.
+[Unit]
+Description=vent API on port %i
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/remote/vent-api
+EnvironmentFile=%h/remote/vent-api/secrets/reader.env
+EnvironmentFile=%h/remote/vent-api/deploy/systemd/%i.env
+ExecStartPre=/bin/sh -c 'for a in $$VENT_ADDRESSES; do until ip -o -4 addr show | grep -qF " $$a/"; do sleep 2; done; done'
+TimeoutStartSec=infinity
+ExecStart=%h/remote/vent-api/bin/vent http queries --listen 127.0.0.1:%i --trusted-proxy 127.0.0.1 --basalt %h/bin/basalt --kernels 48 --per-query 2 --kernel-idle 30m --scan-cache 512MiB --cache-ttl 60s --watch 10s --keys secrets/keys.txt --usage-dir usage --instance vent-%i --sql-prelude sql/prelude.sql --log-file logs/vent-%i.log $VENT_OPTIONS
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

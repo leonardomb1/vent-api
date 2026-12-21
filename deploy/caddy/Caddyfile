@@ -1,0 +1,40 @@
+# A Caddy of its own in front of the vent API, separate from the
+# production Caddy. Its only way in is the Cloudflare tunnel `vent`
+# (vent.greencrest.com.br), whose connector runs on the host network and reaches
+# it on 127.0.0.1:50205 in plain HTTP. Nothing listens on a public address.
+# HTTP/1.1 only (no TLS here, so no HTTP/2 or QUIC).
+#
+# The connector is trusted, so X-Forwarded-For (Cloudflare's, with the
+# connector's address after it) is read from the right past the trusted hop,
+# and vent gets one address in it: the client Caddy found. Requests go to the
+# vent instance with the fewest in flight, the healthy ones only.
+{
+	admin off
+	auto_https off
+	servers tcp4/127.0.0.1:50205 {
+		protocols h1
+		trusted_proxies static 127.0.0.1/32
+		trusted_proxies_strict
+	}
+}
+
+http://:50205 {
+	bind tcp4/127.0.0.1
+	log {
+		output file /logs/tunnel.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+	}
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:50203 127.0.0.1:50204 {
+		header_up X-Forwarded-For {client_ip}
+		lb_policy least_conn
+		lb_try_duration 3s
+		lb_try_interval 50ms
+		health_uri /healthz
+		health_interval 1s
+		health_timeout 1s
+		fail_duration 5s
+	}
+}
