@@ -57,6 +57,12 @@ CREATE VIEW census_housing AS SELECT * FROM 's3://vent-data/serve/census_housing
 -- Weekly long and short positions of producers; swap dealers; funds and others in US commodity futures since 2006. Source: CFTC Commitments of Traders. Licence: US government work (public domain).
 CREATE VIEW cftc_positions AS SELECT * FROM 's3://vent-data/serve/cftc_positions.parquet';
 
+-- Rain; snow; highest and lowest temperature by station and day since 2020; mostly the US; Canada; Australia and Europe; 7 stations in Brazil and no rain there. Filter on year and station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
+CREATE VIEW climate_days AS SELECT * FROM 's3://vent-data/serve/climate_days/';
+
+-- Where NOAA's daily climate stations are. Join climate_days on station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
+CREATE VIEW climate_stations AS SELECT * FROM 's3://vent-data/serve/climate_stations.parquet';
+
 -- Active; opened and closed businesses by city; CNAE activity and kind (company or sole trader). Source: Receita Federal. Licence: Brazilian federal open data (attribution).
 CREATE VIEW cnpj_activity AS SELECT * FROM 's3://vent-data/serve/cnpj_activity.parquet';
 
@@ -114,11 +120,26 @@ CREATE VIEW cvm_funds AS SELECT * FROM 's3://vent-data/serve/cvm_funds.parquet';
 -- Listed company financial statements (DFP/ITR). Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_statements AS SELECT * FROM 's3://vent-data/serve/cvm_statements.parquet';
 
+-- Euro reference rates of some 40 currencies each business day since 1999. Source: European Central Bank. Licence: free with the ECB credited.
+CREATE VIEW ecb_fx AS SELECT * FROM 's3://vent-data/serve/ecb_fx.parquet';
+
+-- Values of EIA's energy series: petroleum; gas; US electricity (plants by year); the monthly price outlook with forecasts; energy by country. 32 million rows sorted by series_id: filter on it. Source: EIA bulk files. Licence: US government work (public domain).
+CREATE VIEW eia_data AS SELECT * FROM 's3://vent-data/serve/eia_data.parquet';
+
+-- What each EIA energy series measures: name; unit; frequency; place. Join eia_data on series_id. Source: EIA bulk files. Licence: US government work (public domain).
+CREATE VIEW eia_series AS SELECT * FROM 's3://vent-data/serve/eia_series.parquet';
+
 -- Electricity by country and source by month: energy; share; emissions. Rows with aggregate = true sum others. Source: Ember. Licence: CC BY 4.0.
 CREATE VIEW ember_electricity AS SELECT * FROM 's3://vent-data/serve/ember_electricity.parquet';
 
 -- Home loans; all loans and savings held by each bank's branches in each municipality by month since 2010; in reais; a loan counts where its branch is. Source: Banco Central ESTBAN. Licence: Brazilian federal open data (attribution).
 CREATE VIEW estban_real_estate AS SELECT * FROM 's3://vent-data/serve/estban_real_estate.parquet';
+
+-- What farmers were paid by country; product; year and month since 1991. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
+CREATE VIEW fao_prices AS SELECT * FROM 's3://vent-data/serve/fao_prices.parquet';
+
+-- Crops and livestock by country since 1961: area; output; yield; animals. is_group marks regions: do not add them to countries. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
+CREATE VIEW fao_production AS SELECT * FROM 's3://vent-data/serve/fao_production.parquet';
 
 -- Active fire detections (Brazil). Source: INPE. Licence: Brazilian federal open data (attribution).
 CREATE VIEW fires AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
@@ -201,6 +222,9 @@ CREATE VIEW sp_itbi AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
 -- Tesouro Direto prices and rates. Source: Tesouro Nacional. Licence: Brazilian federal open data (attribution).
 CREATE VIEW tesouro AS SELECT * FROM 's3://vent-data/serve/tesouro.parquet';
 
+-- Brazil's exports and imports since 1997 by month; city of the exporting or importing company; product group (SH4) and country: kg and FOB dollars. Sorted by municipality_id: filter on year and municipality_id. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
+CREATE VIEW trade_cities AS SELECT * FROM 's3://vent-data/serve/trade_cities/';
+
 -- Country codes and names used in the trade tables. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_country_names AS SELECT * FROM 's3://vent-data/serve/trade_country_names.parquet';
 
@@ -216,11 +240,56 @@ CREATE VIEW trade_products AS SELECT * FROM 's3://vent-data/serve/trade_products
 -- Brazil's exports and imports since 1997 by month; state and country: kg and FOB dollars. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_states AS SELECT * FROM 's3://vent-data/serve/trade_states.parquet';
 
+-- Every US bank the FDIC insures or insured: size; income; place; owner. open = still running. Source: FDIC BankFind. Licence: US government work (public domain).
+CREATE VIEW us_banks AS SELECT * FROM 's3://vent-data/serve/us_banks.parquet';
+
+-- US GDP; income; spending; trade and prices by year since 1929; quarter since 1947 and month since 1959. In dollars; annual rates. Source: BEA (NIPA). Licence: US government work (public domain).
+CREATE VIEW us_bea_data AS SELECT * FROM 's3://vent-data/serve/us_bea_data.parquet';
+
+-- What each series of the US national accounts measures. Join us_bea_data on series_id. Source: BEA (NIPA). Licence: US government work (public domain).
+CREATE VIEW us_bea_series AS SELECT * FROM 's3://vent-data/serve/us_bea_series.parquet';
+
+-- Disasters the US declared since 1953 by county. Source: OpenFEMA. Licence: US government work (public domain).
+CREATE VIEW us_disasters AS SELECT * FROM 's3://vent-data/serve/us_disasters.parquet';
+
+-- US interest rates since 1954; exchange rates since 1971; industrial production; consumer credit and money stock. Source: Federal Reserve Board. Licence: US government work (public domain).
+CREATE VIEW us_fed_data AS SELECT * FROM 's3://vent-data/serve/us_fed_data.parquet';
+
+-- What each Federal Reserve Board series measures; its unit and frequency. Join us_fed_data on series_id. Source: Federal Reserve Board. Licence: US government work (public domain).
+CREATE VIEW us_fed_series AS SELECT * FROM 's3://vent-data/serve/us_fed_series.parquet';
+
+-- What the US government took in and spent each month since 2015 by tax and purpose. Rows with is_total sum the others. Source: US Treasury Fiscal Data. Licence: US government work (public domain).
+CREATE VIEW us_federal_budget AS SELECT * FROM 's3://vent-data/serve/us_federal_budget.parquet';
+
+-- US federal debt to the cent each business day since 1993. Source: US Treasury Fiscal Data. Licence: US government work (public domain).
+CREATE VIEW us_federal_debt AS SELECT * FROM 's3://vent-data/serve/us_federal_debt.parquet';
+
+-- US home price indices by state; metro area and region since 1975. Source: FHFA. Licence: US government work (public domain).
+CREATE VIEW us_home_prices AS SELECT * FROM 's3://vent-data/serve/us_home_prices.parquet';
+
+-- People; births; deaths and migration by US state and county 2020-2025. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_population AS SELECT * FROM 's3://vent-data/serve/us_population.parquet';
+
+-- Foods; drugs and medical devices recalled in the US: product; company; reason; class. Source: openFDA. Licence: CC0.
+CREATE VIEW us_recalls AS SELECT * FROM 's3://vent-data/serve/us_recalls.parquet';
+
+-- US Treasury bond yields each business day since 1990 by time to maturity. Source: US Treasury. Licence: US government work (public domain).
+CREATE VIEW us_treasury_yields AS SELECT * FROM 's3://vent-data/serve/us_treasury_yields.parquet';
+
 -- Farm commodities by country and marketing year since 1960: area; output; trade; use; stocks; with USDA's forecast. Source: USDA PSD. Licence: US government work (public domain).
 CREATE VIEW usda_psd AS SELECT * FROM 's3://vent-data/serve/usda_psd.parquet';
 
 -- Mine and refinery output; capacity and reserves by country; and US trade; use and prices; for some 90 minerals. value_text = the figure as printed. Source: USGS Mineral Commodity Summaries. Licence: US government work (public domain).
 CREATE VIEW usgs_minerals AS SELECT * FROM 's3://vent-data/serve/usgs_minerals.parquet';
+
+-- Countries of the World Bank's indicators: region; income group; currency. is_group marks regions. Source: World Bank WDI. Licence: CC BY 4.0.
+CREATE VIEW wdi_countries AS SELECT * FROM 's3://vent-data/serve/wdi_countries.parquet';
+
+-- Some 1500 indicators of every country by year since 1960: economy; people; health; schools; energy; environment. Source: World Bank WDI. Licence: CC BY 4.0.
+CREATE VIEW wdi_data AS SELECT * FROM 's3://vent-data/serve/wdi_data.parquet';
+
+-- What each World Bank indicator measures; its source. Join wdi_data on indicator_id. Source: World Bank WDI. Licence: CC BY 4.0.
+CREATE VIEW wdi_series AS SELECT * FROM 's3://vent-data/serve/wdi_series.parquet';
 
 -- Daily weather history (ERA5). Source: Open-Meteo free API. Licence: free tier non-commercial (data CC BY 4.0).
 CREATE VIEW weather_daily AS SELECT * FROM 's3://vent-data/serve/weather_daily.parquet';
@@ -230,3 +299,9 @@ CREATE VIEW weather_hourly AS SELECT * FROM 's3://vent-data/serve/weather_hourly
 
 -- Current weather in the capitals. Source: Open-Meteo free API. Licence: free tier non-commercial (data CC BY 4.0).
 CREATE VIEW weather_now AS SELECT * FROM 's3://vent-data/serve/weather_now.parquet';
+
+-- Each weather station's day since 2020: highest; lowest and mean temperature; humidity; wind; pressure. 12600 stations; some 460 in Brazil. No rain. Sorted by station_id: filter on year and station_id. Source: NOAA NCEI (GHCNh). Licence: US government work (public domain).
+CREATE VIEW weather_station_days AS SELECT * FROM 's3://vent-data/serve/weather_station_days/';
+
+-- Where NOAA's hourly weather stations are. Join weather_station_days on station_id. Source: NOAA NCEI (GHCNh). Licence: US government work (public domain).
+CREATE VIEW weather_stations AS SELECT * FROM 's3://vent-data/serve/weather_stations.parquet';
