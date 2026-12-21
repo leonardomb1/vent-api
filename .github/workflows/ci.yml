@@ -1,0 +1,55 @@
+name: CI
+
+# vent loads the folder of endpoints as it would to serve it, with basalt
+# accepting each file. Nothing here has keys or reads the data.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '*.md'
+      - 'LICENSE'
+      - '.gitignore'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BASALT_VERSION: v0.19.1
+  BASALT_SHA256: 1a0e2f369cb15fc3542d7c06cccdaabc69d6124deded2fff4a42a1f935c99169
+  VENT_VERSION: v0.1.0
+  VENT_SHA256: 51d3153ddf99d074c5ce51eff6a6acfd5ca3e47482532185f3ad077ab4fbb1b6
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: basalt
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/basalt" "https://github.com/leonardomb1/basalt/releases/download/$BASALT_VERSION/basalt-x86_64-linux-baseline"
+          echo "$BASALT_SHA256  $RUNNER_TEMP/basalt" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/basalt"
+
+      - name: vent
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/vent" "https://github.com/leonardomb1/vent/releases/download/$VENT_VERSION/vent-x86_64-linux-baseline"
+          echo "$VENT_SHA256  $RUNNER_TEMP/vent" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/vent"
+
+      - name: Every endpoint loads
+        run: '"$RUNNER_TEMP/vent" check http queries --basalt "$RUNNER_TEMP/basalt"'
+
+      - name: The SQL tables check
+        run: |
+          { cat sql/prelude.sql; echo 'SELECT 1 AS ok;'; } > "$RUNNER_TEMP/prelude.sql"
+          "$RUNNER_TEMP/basalt" check "$RUNNER_TEMP/prelude.sql"
+
+      - name: Scripts
+        run: |
+          for f in deploy/restart.sh deploy/*/*.sh tools/*.sh; do bash -n "$f"; done
+          python3 -I -m py_compile deploy/grafana/dashboard.py tools/*.py
