@@ -267,6 +267,12 @@ CREATE VIEW us_federal_debt AS SELECT * FROM 's3://vent-data/serve/us_federal_de
 -- US home price indices by state; metro area and region since 1975. Source: FHFA. Licence: US government work (public domain).
 CREATE VIEW us_home_prices AS SELECT * FROM 's3://vent-data/serve/us_home_prices.parquet';
 
+-- US consumer prices; unemployment; jobs by sector; pay and job openings by month since 1950; and each state's unemployment and jobs. Source: US Bureau of Labor Statistics. Licence: US government work (public domain).
+CREATE VIEW us_labor_data AS SELECT * FROM 's3://vent-data/serve/us_labor_data.parquet';
+
+-- What each BLS series measures; its unit; place and whether seasons are taken out. Join us_labor_data on series_id. Source: US Bureau of Labor Statistics. Licence: US government work (public domain).
+CREATE VIEW us_labor_series AS SELECT * FROM 's3://vent-data/serve/us_labor_series.parquet';
+
 -- People; births; deaths and migration by US state and county 2020-2025. Source: US Census Bureau. Licence: US government work (public domain).
 CREATE VIEW us_population AS SELECT * FROM 's3://vent-data/serve/us_population.parquet';
 
