@@ -279,6 +279,21 @@ CREATE VIEW us_population AS SELECT * FROM 's3://vent-data/serve/us_population.p
 -- Foods; drugs and medical devices recalled in the US: product; company; reason; class. Source: openFDA. Licence: CC0.
 CREATE VIEW us_recalls AS SELECT * FROM 's3://vent-data/serve/us_recalls.parquet';
 
+-- Names of traded products by code of 2; 4 and 6 digits. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_codes AS SELECT * FROM 's3://vent-data/serve/us_trade_codes.parquet';
+
+-- US exports and imports since 2013 by month and country; with duty_usd and released_usd: duty over released is the average tariff. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_countries AS SELECT * FROM 's3://vent-data/serve/us_trade_countries.parquet';
+
+-- Country codes used in the US trade tables. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_country_names AS SELECT * FROM 's3://vent-data/serve/us_trade_country_names.parquet';
+
+-- US exports and imports since 2013 by month; product (10 digits) and country: dollars; quantity; duty charged. Tens of millions of rows sorted by code: filter on year and code; us_trade_products and us_trade_countries are smaller. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_monthly AS SELECT * FROM 's3://vent-data/serve/us_trade_monthly/';
+
+-- US exports and imports since 2013 by month and 6-digit product; the same codes as the first 6 digits of trade_products' ncm. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_products AS SELECT * FROM 's3://vent-data/serve/us_trade_products.parquet';
+
 -- US Treasury bond yields each business day since 1990 by time to maturity. Source: US Treasury. Licence: US government work (public domain).
 CREATE VIEW us_treasury_yields AS SELECT * FROM 's3://vent-data/serve/us_treasury_yields.parquet';
 
