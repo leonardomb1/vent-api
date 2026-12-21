@@ -9,12 +9,16 @@ PARAM frequency STRING DEFAULT 'quarter';
 -- How many values to answer.
 PARAM n INT DEFAULT 60;
 
+LET eia = regexp_matches($series_id, '^(PET|NG|ELEC|STEO|INTL)[.]');
+LET fed = NOT $eia AND $series_id LIKE '%.%';
+LET bea = NOT $eia AND NOT $fed;
+
 SELECT date, value FROM (
-  SELECT date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE series_id = $series_id
+  SELECT date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE $eia AND series_id = $series_id
   UNION ALL
-  SELECT date, value FROM 's3://vent-data/serve/us_fed_data.parquet' WHERE series_id = $series_id
+  SELECT date, value FROM 's3://vent-data/serve/us_fed_data.parquet' WHERE $fed AND series_id = $series_id
   UNION ALL
-  SELECT date, value FROM 's3://vent-data/serve/us_bea_data.parquet' WHERE series_id = $series_id AND frequency = lower($frequency)
+  SELECT date, value FROM 's3://vent-data/serve/us_bea_data.parquet' WHERE $bea AND series_id = $series_id AND frequency = lower($frequency)
 ) v
 ORDER BY date DESC
 LIMIT $n;

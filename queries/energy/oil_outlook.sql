@@ -16,8 +16,13 @@ m AS (
          max(CASE WHEN series_id = 'STEO.WTIPUUS.M' THEN value END) AS wti_usd_barrel,
          max(CASE WHEN series_id = 'STEO.NGHHUUS.M' THEN value END) AS henry_hub_usd_mmbtu,
          max(CASE WHEN series_id = 'STEO.MGRARUS.M' THEN value END) AS us_petrol_cents_gallon
-  FROM 's3://vent-data/serve/eia_data.parquet'
-  WHERE series_id IN ('STEO.BREPUUS.M', 'STEO.WTIPUUS.M', 'STEO.NGHHUUS.M', 'STEO.MGRARUS.M') AND date >= CAST($from_month || '-01' AS DATE)
+  FROM (
+    SELECT series_id, date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE series_id = 'STEO.BREPUUS.M'
+    UNION ALL SELECT series_id, date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE series_id = 'STEO.WTIPUUS.M'
+    UNION ALL SELECT series_id, date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE series_id = 'STEO.NGHHUUS.M'
+    UNION ALL SELECT series_id, date, value FROM 's3://vent-data/serve/eia_data.parquet' WHERE series_id = 'STEO.MGRARUS.M'
+  ) d
+  WHERE date >= CAST($from_month || '-01' AS DATE)
   GROUP BY date
 )
 SELECT m.date AS month, m.date > s.last AS forecast, m.brent_usd_barrel, m.wti_usd_barrel, m.henry_hub_usd_mmbtu, m.us_petrol_cents_gallon
