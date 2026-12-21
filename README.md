@@ -32,3 +32,12 @@ as Docker containers.
     deploy/caddy/run.sh
     deploy/cloudflared/run.sh
     systemctl --user status 'vent@*'
+
+How to change things here: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+The code is MIT ([LICENSE](LICENSE)). The data is not covered by it: each dataset keeps its
+publisher's licence, listed in vent-data's
+[catalog](https://github.com/leonardomb1/vent-data/blob/main/catalog/datasets.csv). Some ask for credit, some for
+derived data to be shared alike, and some allow no commercial use.
