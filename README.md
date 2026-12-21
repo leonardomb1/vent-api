@@ -19,7 +19,7 @@ snapshots on Cloudflare R2.
 
 Not in git, and needed to run it:
 
-- `bin/vent`: vent, built as its README says for a release. `~/bin/basalt` is also needed.
+- `bin/vent`: `vent-x86_64-linux` of a [vent release](https://github.com/leonardomb1/vent/releases), now v0.1.1. `~/bin/basalt` is also needed.
 - `secrets/` (mode 700): `reader.env` (R2 read-only keys), `keys.txt` (callers and
   their budgets), `admin.token`, `cloudflared.token`, and the callers' own keys.
 - `usage/` (what each caller has spent) and `logs/`.

@@ -19,8 +19,8 @@ permissions:
 env:
   BASALT_VERSION: v0.19.1
   BASALT_SHA256: 1a0e2f369cb15fc3542d7c06cccdaabc69d6124deded2fff4a42a1f935c99169
-  VENT_VERSION: v0.1.0
-  VENT_SHA256: 51d3153ddf99d074c5ce51eff6a6acfd5ca3e47482532185f3ad077ab4fbb1b6
+  VENT_VERSION: v0.1.1
+  VENT_SHA256: 60c5f0da706b2edb78b4e083fdd296ffa0639806f7dccc3f9bae2d13ea2307b3
 
 jobs:
   check:
