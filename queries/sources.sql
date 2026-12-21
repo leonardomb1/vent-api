@@ -2,7 +2,7 @@
 -- refreshed and how far its data reaches, who publishes it and under what
 -- terms. A table refreshed long ago means its source or its load is failing:
 -- the last good data keeps being served. The counts come from a summary
--- rewritten every 10 minutes (`summarized_at`).
+-- rewritten every half hour (`summarized_at`).
 
 SELECT table_name, endpoints, rows, data_reaches, last_refresh_utc,
        CAST(date_diff('minute', last_refresh_utc, now()) AS INT) AS minutes_since_refresh,
