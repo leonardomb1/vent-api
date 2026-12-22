@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds indicators of the world's countries by words in their name or subject:
 -- economy, people, health, schools, energy, environment; some 1,500. Use
 -- indicator_id with world/indicator. Data from the World Bank (CC BY 4.0).

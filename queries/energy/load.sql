@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Electricity load day by day, by subsystem and for the whole grid (SIN), in
 -- average MW. Data from ONS.
 

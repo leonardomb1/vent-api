@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a farm product costs in Brazil, by state and month, in R$ per kg: received
 -- or paid by the farmer, wholesale or retail. Conab prices each package it
 -- follows, so a product may have several lines, told apart by `variety`. About

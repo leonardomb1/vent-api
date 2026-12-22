@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's most productive oil wells in one month, of 2005-01 to 2023-12, the
 -- last ANP published by well: field, operator, oil, gas and water a day. Data from
 -- ANP.

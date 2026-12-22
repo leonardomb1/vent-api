@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's national holidays from today, with how many days away each is.
 -- Data from BrasilAPI.
 

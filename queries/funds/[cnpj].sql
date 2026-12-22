@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One investment fund class from the CVM registry: its name, type,
 -- classifications, status and dates, the fund it belongs to and that fund's
 -- administrator, its managers, custodians and controllers, and its latest daily

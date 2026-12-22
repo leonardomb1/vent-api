@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Accidents on Brazil's federal highways by year or month: how many, how many
 -- people killed and badly hurt, for the country, a state or one highway, from
 -- 2017 (highway police, PRF).

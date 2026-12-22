@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Money moving into and out of Brazilian investment funds: day by day, per CVM
 -- classification, the sum of every fund class's inflows, outflows and net flow
 -- and their net assets, from CVM's daily reports.

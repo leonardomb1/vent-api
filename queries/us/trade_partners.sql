@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Who the US sells to and buys from, by country, in the last 12 months it has or a
 -- given year: dollars, the balance, and the average duty charged on what each
 -- country sells there. Data from the US Census Bureau.

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The power plants that gave Brazil's grid the most energy over the last days:
 -- each one's energy, average output, highest hour and share of all of it. Groups
 -- of small plants are ONS's forecasts, not measurements (`forecast`). Data from

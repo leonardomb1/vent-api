@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Fuel prices at Brazilian stations from ANP's weekly survey, by state, over the
 -- last days: how many stations were surveyed and the average, lowest and
 -- highest sale price. Products: GASOLINA, GASOLINA ADITIVADA, ETANOL, DIESEL,

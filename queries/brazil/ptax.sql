@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Official exchange rates (PTAX) of the Banco Central for one currency, day by
 -- day: the closing buy and sell rates in reais and the parity against the
 -- dollar, with the sell rate's change from the day before. Currencies: USD, EUR,

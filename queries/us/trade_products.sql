@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What the US buys from or sells to one country, or all, in a year, by product:
 -- dollars and the average duty. Its 6-digit codes are the same as the first 6 of
 -- Brazil's in trade/top and trade/partners. Data from the US Census Bureau.

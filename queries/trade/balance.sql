@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's exports, imports and trade balance month by month since 1997, in
 -- million dollars FOB, for the country or one state. Data from MDIC (Comex Stat).
 

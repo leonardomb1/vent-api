@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds Brazilian cities by name: each one's IBGE code (the municipality_id
 -- other endpoints take), state, region and latest population.
 

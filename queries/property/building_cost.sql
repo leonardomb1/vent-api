@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a square metre costs to build in a Brazilian state, month by month, in
 -- reais, with its materials and labour, and the change in twelve months (IBGE,
 -- SINAPI).

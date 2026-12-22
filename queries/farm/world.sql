@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The countries that produce, export, import, use or stock the most of a farm
 -- commodity in a marketing year, with USDA's latest estimate. Marketing years
 -- start in different months. Data from USDA (PSD).

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds companies that report to the US SEC by name or ticker, with their latest
 -- year: revenue, profit and assets, largest first. Use the ticker or cik with
 -- us/company. Data from the SEC.

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Earthquakes within a distance of a point (São Paulo by default) over the
 -- last days, nearest first, with the great-circle distance. Data from USGS.
 

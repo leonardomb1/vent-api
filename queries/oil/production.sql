@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's oil and gas output month by month, on land and at sea: oil in
 -- thousand barrels a day, gas in million m³ a day, for one state or all. Data
 -- from ANP.

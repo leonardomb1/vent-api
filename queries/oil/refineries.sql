@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What each Brazilian refinery took in and made in a year, by product, in
 -- thousand m³. Data from ANP.
 

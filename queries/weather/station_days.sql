@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The weather one station measured, day by day since 2020: highest, lowest and mean
 -- temperature, humidity, wind and pressure. A day with few `readings` may miss its
 -- extremes. No rain: see SQL table climate_days, mostly the US, Canada, Australia

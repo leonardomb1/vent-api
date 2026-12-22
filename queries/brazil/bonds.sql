@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Tesouro Direto today: every bond on sale, its rate and price on the latest
 -- day, and its rate a month before. Data from Tesouro Transparente.
 

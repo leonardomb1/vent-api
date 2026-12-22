@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Companies and people barred from government contracts or fined under Brazil's
 -- anti-corruption law (the CGU's CEIS and CNEP lists), by name, CNPJ or CPF: the
 -- sanction, who applied it, since when and until when, and any fine. Many bans

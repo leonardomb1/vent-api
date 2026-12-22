@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Electricity Brazil sold to and bought from Argentina, Uruguay and Paraguay,
 -- month by month, in GWh. Itaipu's Paraguayan half is not here. Data from ONS
 -- (CC BY).

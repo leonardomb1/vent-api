@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Rooftop solar and other small generation at homes and businesses, by city:
 -- systems, capacity, what homes hold of it and what was added over the last 12
 -- months, largest first. Data from ANEEL (ODbL) and IBGE.

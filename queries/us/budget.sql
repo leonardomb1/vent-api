@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What the US government took in and spent in a fiscal year (October to September),
 -- by kind of tax or purpose, in billion dollars. The year in progress stops at
 -- `months`. Data from the US Treasury.

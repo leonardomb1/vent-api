@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Fire hotspots near a point (Brasília by default) over the last days, nearest
 -- first. Data from INPE (Programa Queimadas).
 

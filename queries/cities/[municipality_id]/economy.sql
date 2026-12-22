@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One Brazilian city's economy by year, from 2002: population, GDP, GDP a
 -- person, and the value added by farming, industry, services and government, in
 -- reais of each year (IBGE). GDP comes out about two years after the year.

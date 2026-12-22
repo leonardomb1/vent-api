@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's economy today: the latest value of each headline series (Selic
 -- target, CDI, dollar, euro, pound, inflation, unemployment, activity), with the
 -- day it is for. The three currencies are always of one same day, the last with

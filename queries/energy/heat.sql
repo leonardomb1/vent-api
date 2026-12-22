@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Does heat drive demand? The Southeast/Midwest's electricity load, month by
 -- month, beside São Paulo's average daily maximum temperature
 -- (energy/heat_by_year gives the correlation). Data from ONS and Open-Meteo

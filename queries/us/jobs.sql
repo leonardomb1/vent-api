@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The US job market month by month: unemployment, jobs gained, pay and openings.
 -- Recent months are revised later. Seasons taken out. Data from the BLS; BLS.gov
 -- cannot vouch for analyses made after the data left it.

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One Brazilian company establishment from the Receita Federal's registry
 -- (CNPJ): the company, its legal nature, capital, size and tax regime (Simples,
 -- MEI), and this establishment's status, opening day, activity, city,

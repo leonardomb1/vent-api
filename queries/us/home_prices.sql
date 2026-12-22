@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- US home prices by state, or in one place over time: how much they rose in one,
 -- five and ten years. An index of repeat sales, not a price in dollars. Data from
 -- FHFA.

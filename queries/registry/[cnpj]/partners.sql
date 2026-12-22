@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Who is behind one Brazilian company: its partners, directors and
 -- administrators, people and companies, each one's role, since when and age
 -- band, from the Receita Federal's registry. CPFs come masked by the Receita. A

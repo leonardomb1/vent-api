@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Where every answer comes from: each table, its rows, when it was last
 -- refreshed and how far its data reaches, who publishes it and under what
 -- terms. A table refreshed long ago means its source or its load is failing:

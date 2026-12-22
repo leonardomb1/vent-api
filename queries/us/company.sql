@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One US listed company's accounts year by year or quarter by quarter since 2009:
 -- revenue, profit, cash flow, assets, debt, with its margin and growth. A company
 -- names its lines its own way, so one may be empty; every figure it reports is in

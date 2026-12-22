@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What the market expects (Banco Central's Focus survey): for one indicator, the
 -- latest median for each coming year, and how it moved over four weeks.
 

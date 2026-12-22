@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Where a country's electricity comes from, month by month: energy by source, its
 -- share and its emissions. Some 90 countries, and regions such as World. Data
 -- from Ember (CC BY 4.0).

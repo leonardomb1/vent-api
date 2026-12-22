@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The weather now in the 27 capitals, hottest first. Data from Open-Meteo
 -- (CC BY 4.0).
 

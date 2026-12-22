@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Which Brazilian cities have most businesses of one activity, sole traders and
 -- companies together: active ones, those per 10,000 people, and those opened and
 -- closed over the last 12 months.

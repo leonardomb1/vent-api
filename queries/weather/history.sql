@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One capital's daily weather over the last days: maximum, minimum and mean
 -- temperature and rain, from the archive (it settles about two days late). Data
 -- from Open-Meteo (ERA5, CC BY 4.0).

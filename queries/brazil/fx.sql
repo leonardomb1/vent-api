@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The real against the dollar, the euro and the pound (PTAX, sell), day by day,
 -- with the dollar's change from the day before. Data from the Banco Central.
 

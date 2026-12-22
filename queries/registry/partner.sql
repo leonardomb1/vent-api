@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What companies a person or a company has a part in, as partner, director or
 -- administrator, by the start of the partner's name. Many people share a name:
 -- the masked CPF (partner_id) tells them apart.

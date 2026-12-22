@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's sugarcane by crop year since 2005/06, for the country or one state:
 -- cane, sugar and ethanol made from it. The latest years are forecasts. Data from
 -- Conab (non-profit use, credit Conab).

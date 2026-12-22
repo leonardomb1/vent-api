@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds Brazil's power plants (ANEEL's register): name, state, type, whether it
 -- runs, is being built or has not started, fuel, capacity in MW, place and
 -- owners, largest first. Types: UHE large hydro, PCH and CGH small hydro, EOL

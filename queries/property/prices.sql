@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What flats, or another kind of property, sell for in São Paulo city by year,
 -- from 2006, for the whole city or around a postcode: sales, median declared
 -- price, median price per built square metre and the middle half of it, and the

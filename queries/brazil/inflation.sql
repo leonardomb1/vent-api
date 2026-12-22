@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Inflation month by month: IPCA in the month and over 12 months, and IGP-M in
 -- the month. Data from the Banco Central (IBGE and FGV series).
 

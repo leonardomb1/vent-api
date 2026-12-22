@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Foods, drugs and medical devices recalled in the US, newest first: product,
 -- company, why and how grave (Class I may kill, III is unlikely to harm). Data from
 -- openFDA; not to be relied on for medical decisions.

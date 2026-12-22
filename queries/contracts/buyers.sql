@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a Brazilian city's public bodies contract (city, state and federal ones
 -- there), by buyer: contracts published in the last days, their total and median
 -- value, and distinct suppliers (PNCP). Bodies type the values themselves, now

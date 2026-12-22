@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Home and real-estate loans outstanding in a Brazilian city, month by month
 -- since 2010, as the branches there report them to the Central Bank (ESTBAN),
 -- with all loans, savings deposits and how many banks hold home loans. In reais,

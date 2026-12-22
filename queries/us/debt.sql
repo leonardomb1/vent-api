@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The US federal debt at the end of each month since 1993, in billion dollars, and
 -- how much it grew over the year. Data from the US Treasury.
 

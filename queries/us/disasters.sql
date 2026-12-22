@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Disasters the US declared, newest first: what, where, when and how many counties
 -- it covered; since 1953. Data from FEMA, which does not endorse this service.
 

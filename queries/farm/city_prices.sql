@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a farm product costs in each city, for its latest week, in R$ per kg,
 -- cheapest first. Data from Conab (non-profit use, credit Conab) and IBGE.
 

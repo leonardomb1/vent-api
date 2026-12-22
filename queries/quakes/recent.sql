@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Earthquakes worldwide in the last hours, strongest first. Data from USGS.
 
 -- The smallest magnitude.

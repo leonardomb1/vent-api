@@ -28,6 +28,9 @@ One file in `queries/`: its path is its name, `[name]` in a path is a param, and
 its first comment says what it answers, for people and for AI agents alike. Every
 `PARAM` has a comment. `tools/try.sh queries/<file>.sql` runs it.
 
+Its first line is `-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx`, so that
+it answers in every format, JSON when the caller asks for none.
+
 Removing or renaming an endpoint, a param or a column is a breaking change.
 
 ## Rules

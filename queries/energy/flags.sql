@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The electricity bill's tariff flag each month (green, yellow, red 1, red 2,
 -- scarcity) and what it added, in R$ per MWh. Data from ANEEL (ODbL).
 

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The exchange rate between any two of some 40 currencies, day by day since 1999,
 -- worked out through the euro: how much of `quote` one `base` buys. The European
 -- Central Bank's reference rates, for information and not for transactions.

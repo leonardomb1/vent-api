@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The cities of a Brazilian state (São Paulo unless asked) compared as housing
 -- markets: occupied homes in the 2022 Census, the share rented, the share still
 -- being paid for, the share that are flats, empty homes, the home loans its bank

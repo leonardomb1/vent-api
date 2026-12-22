@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The Central Bank's property-market series for a state or the country, month by
 -- month: new home loans by line of credit, their rates and loan-to-value,
 -- arrears, stock, and the homes financed. Series keep the bank's names, such as

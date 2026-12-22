@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The days the whole grid (SIN) used the most electricity, since 2000. Data
 -- from ONS.
 

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The countries Brazil sold a product to, or bought it from, in a year, largest
 -- first: dollars, tonnes, average price and share. Data from MDIC (Comex Stat).
 

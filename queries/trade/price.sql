@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a product was worth at Brazil's border, month by month since 1997: dollars,
 -- tonnes and the average price a tonne (value over weight, FOB). It follows market
 -- prices some weeks behind and moves with the mix of qualities, so it is not a

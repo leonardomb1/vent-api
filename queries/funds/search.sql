@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds investment fund classes (CVM registry, under CVM 175) by name or CNPJ:
 -- each match's CNPJ, name, type, classification, status, administrator and
 -- latest net assets, largest first. Use the CNPJ with funds/<cnpj> and

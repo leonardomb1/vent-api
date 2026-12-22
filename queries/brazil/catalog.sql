@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The Banco Central series the API carries, with how far back each goes and its
 -- latest day.
 

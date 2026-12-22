@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds Brazilian companies and sole traders by name, largest capital first:
 -- each one's cnpj_root (the first 8 characters of its CNPJs, which
 -- registry/<cnpj>, its branches and its partners take), legal nature, capital

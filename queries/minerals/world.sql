@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Who mines and refines a mineral, and who holds its reserves: each country's
 -- figure for the last two years, the latest one an estimate. `value_text` is the
 -- figure as printed, where it is a bound or withheld (W, NA). Data from USGS

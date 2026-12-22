@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One Tesouro Direto bond type's buy rate over time, each maturity apart.
 
 -- The bond type, as brazil/bonds names it, such as Tesouro IPCA+ or Tesouro Selic.

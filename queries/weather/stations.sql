@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The weather stations nearest a point, with how fresh their readings are this
 -- year. Use station_id with weather/station_days. Data from NOAA (GHCNh).
 

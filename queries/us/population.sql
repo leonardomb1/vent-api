@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- People in each US state or county, 2020 to 2025, and where the change came from
 -- in the last year. Data from the US Census Bureau (vintage 2025).
 

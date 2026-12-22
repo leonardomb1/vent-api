@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One capital's forecast hour by hour from now, in Brasília time. Data from
 -- Open-Meteo (CC BY 4.0).
 

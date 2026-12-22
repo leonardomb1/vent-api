@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- US consumer prices: how much each kind of thing rose over a year and in the last
 -- month, now or at any month since 1950. The month's change has the seasons taken
 -- out. Data from the BLS (consumer price index, all cities); BLS.gov cannot vouch

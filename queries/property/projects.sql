@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Minha Casa Minha Vida's subsidised housing developments in a state or city:
 -- name, address, builder, homes contracted and delivered, value and status,
 -- newest first (Ministério das Cidades).

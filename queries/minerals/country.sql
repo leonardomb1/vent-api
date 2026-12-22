@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What one country mines and refines and its share of the world, for every
 -- mineral USGS follows, in the latest year (an estimate), largest share first.
 -- Data from USGS (Mineral Commodity Summaries).

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds US statistical series by words in their name, across BEA (national
 -- accounts), the Federal Reserve Board (rates, exchange, industry, credit, money)
 -- and EIA (energy, the world's included). Use series_id with us/series.

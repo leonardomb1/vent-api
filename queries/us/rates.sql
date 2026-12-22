@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- US interest rates day by day: the federal funds rate, which the Federal Reserve
 -- steers, and what banks charge their best clients (prime), which is published some
 -- days later and carried forward until then. Data from the Federal Reserve Board

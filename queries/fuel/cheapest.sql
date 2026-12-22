@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The cheapest stations for one fuel in a Brazilian city, from ANP's survey of
 -- the last days: each station's latest surveyed price, its name, brand and
 -- address, cheapest first.

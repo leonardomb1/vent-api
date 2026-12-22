@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Oil and gas royalties due to each Brazilian city in a year, largest first, in
 -- reais; without the special share (participação especial) of the richest fields.
 -- A month is the one of the production, paid two months later, so the current year

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- How full the hydro reservoirs are, by subsystem, on the latest day, against
 -- the same day a year before. Data from ONS (stored energy, EAR).
 

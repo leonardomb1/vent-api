@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One statement of a Brazilian listed company, as filed with CVM, for its
 -- latest reporting dates: income (DRE), balance sheet assets (BPA) or
 -- liabilities and equity (BPP), cash flow (DFC_MI indirect, DFC_MD direct),

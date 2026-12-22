@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What Brazil, or one state, exported or imported most in a year, to every
 -- country or to one, by product group (the code's first 4 digits). Data from MDIC
 -- (Comex Stat).

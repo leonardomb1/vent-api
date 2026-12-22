@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- How many businesses of each activity a Brazilian city has: active ones, and
 -- those opened and closed over the last 12 months, sole traders apart from
 -- companies, most active first. From the Receita Federal's registry, monthly.

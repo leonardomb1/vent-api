@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- How closely the Southeast/Midwest's daily electricity load follows São
 -- Paulo's daily maximum temperature, year by year: Pearson's r over the year's
 -- days (1 moves together, 0 unrelated), and the load on the hottest days

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The largest investment fund classes by net assets on the latest day CVM's
 -- daily report covers in full, with their name, classification, shareholders
 -- and the day's net flow. Optionally only one CVM classification (Renda Fixa,

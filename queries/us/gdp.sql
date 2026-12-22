@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The US economy quarter by quarter since 1947: GDP in dollars at annual rate, its
 -- growth after inflation, and what moved it. Data from BEA (NIPA tables 1.1.1 and
 -- 1.1.5).

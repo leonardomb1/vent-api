@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What each distributor charges homes for electricity today, dearest first, in
 -- R$ per kWh before taxes and the month's flag: the grid's part (TUSD) and the
 -- energy's (TE). Plain residential tariff (B1, conventional). Data from ANEEL

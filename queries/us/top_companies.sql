@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The largest companies that report to the US SEC in a year, by revenue, profit or
 -- assets. The year is the calendar's that most of the company's own falls in. Data
 -- from the SEC.

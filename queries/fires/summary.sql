@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Fire hotspots over the last days, by state and biome, most first, with the
 -- fire radiative power summed. Data from INPE (Programa Queimadas).
 

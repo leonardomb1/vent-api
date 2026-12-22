@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What US Treasury bonds yield, day by day since 1990, in % a year, and the gap
 -- between 10 and 2 years, which below zero has often come before a recession. Data
 -- from the US Treasury.

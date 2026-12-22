@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's supply and use of cotton, rice, beans, corn, soy or wheat, by crop
 -- year in thousand tonnes: opening stock, output, trade, use and closing stock,
 -- and that stock as a share of the use. Data from Conab (non-profit use, credit

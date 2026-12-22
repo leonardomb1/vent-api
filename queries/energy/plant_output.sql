@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What one power plant produced, day by day since 2000: energy in MWh and the
 -- highest hour. Take plant_id from energy/top_plants. Data from ONS (CC BY).
 

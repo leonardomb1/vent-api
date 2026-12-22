@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Fire hotspots per day, by biome. Data from INPE (Programa Queimadas).
 
 -- How many days back (UTC days).

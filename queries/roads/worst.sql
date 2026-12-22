@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The deadliest 10 km stretches of Brazil's federal highways over the last
 -- years: accidents, people killed and badly hurt, the commonest cause, and where
 -- (highway police, PRF).

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Every establishment of one Brazilian company, head office first: each one's
 -- CNPJ, trade name, status, opening day, activity and city.
 

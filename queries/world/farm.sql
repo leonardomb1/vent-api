@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The countries that grow or raise the most of something in a year, since 1961.
 -- `quality` says whether the figure is official. Data from FAO (FAOSTAT, CC BY 4.0;
 -- not to be used to promote a business).

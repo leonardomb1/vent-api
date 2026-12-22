@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- US trade with one country month by month since 2013: exports, imports, balance and
 -- the average duty charged. Data from the US Census Bureau.
 

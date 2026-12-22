@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Unemployment and jobs in each US state at its latest month, against the year
 -- before, highest unemployment first. Seasons taken out. Data from the BLS; BLS.gov
 -- cannot vouch for analyses made after the data left it.

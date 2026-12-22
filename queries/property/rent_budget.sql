@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- How far a monthly rent goes in a Brazilian state: of the homes rented in the
 -- latest survey (IBGE), by area, type and bedrooms, the share that rent for that
 -- much or less, and the middle rent. Rents being paid, old contracts included,

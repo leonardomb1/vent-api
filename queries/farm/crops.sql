@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Brazil's harvest of a grain or coffee, year by year since 1976/77, for the
 -- country or one state: area, output and yield, all harvests of the year
 -- together. The latest years are forecasts. Data from Conab (non-profit use,

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Where the grid's electricity came from, day by day: hydro, thermal, wind and
 -- solar, in average MW and as a share of what they produced together. Data from
 -- ONS (hourly energy balance, whole grid).

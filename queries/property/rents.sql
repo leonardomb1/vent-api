@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What homes rent for in a Brazilian state, year by year (IBGE's household
 -- survey): the middle rent, the range the middle half pay, the average, how many
 -- homes that is and how many answers it rests on; under 30 answers is a rough

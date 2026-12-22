@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Ethanol and biodiesel made in Brazil month by month, in thousand m³: ethanol
 -- since 2012, biodiesel since 2024. Data from ANP.
 

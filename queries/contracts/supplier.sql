@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What one supplier sells to Brazilian governments (PNCP): its contracts, latest
 -- first, with the buyer, what for, value and term. A company's branches all
 -- count; a person is found by CPF.

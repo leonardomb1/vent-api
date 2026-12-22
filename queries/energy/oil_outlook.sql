@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The monthly price of oil and gas, past and forecast to the end of next year:
 -- Brent and WTI in dollars a barrel, US gas (Henry Hub) in dollars per million Btu,
 -- US petrol in cents a gallon. `forecast` marks the months to come. Data from EIA

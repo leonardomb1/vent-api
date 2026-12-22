@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Earthquakes worldwide per day, by magnitude band. Data from USGS.
 
 -- How many days back.

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What one more MWh costs Brazil's grid (CMO, the marginal cost of operation),
 -- day by day and region: average, lowest and highest half hour, in R$/MWh. It is
 -- ONS's cost, close to but not the market's settlement price (PLD), which has a

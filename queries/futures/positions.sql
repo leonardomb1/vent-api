@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Who is long and short in a US commodity future, week by week: funds (managed
 -- money), producers and swap dealers, in contracts, with each group's net. Data
 -- from CFTC (Commitments of Traders, futures only).

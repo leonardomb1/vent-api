@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The national average price of one fuel week by week, from ANP's survey of
 -- Brazilian stations: the week, stations surveyed and the average, lowest and
 -- highest sale price.

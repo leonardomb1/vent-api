@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One indicator across countries: each one's latest value since a year, highest
 -- first. Find its id with world/find_indicator: GDP is NY.GDP.MKTP.CD, people
 -- SP.POP.TOTL, inflation FP.CPI.TOTL.ZG, life expectancy SP.DYN.LE00.IN. Data from

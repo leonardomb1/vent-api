@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Property sales in São Paulo city around a postcode, newest first, from the
 -- transfer tax (ITBI): address, declared price, built and land area, declared
 -- price per built square metre, use, year built and how it was financed. The

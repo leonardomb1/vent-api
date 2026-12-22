@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- US banks by name, city or state, largest first: assets, deposits, income and
 -- return, from their latest report; closed ones too if asked. Data from the FDIC.
 

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One Banco Central series over the last days (brazil/catalog lists the codes).
 
 -- SGS code, such as 1 (dollar), 432 (Selic target) or 433 (IPCA, month).

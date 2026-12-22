@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Each capital's hottest and wettest days since 2000, from the archive. Data
 -- from Open-Meteo (ERA5, CC BY 4.0).
 

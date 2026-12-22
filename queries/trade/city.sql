@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What a Brazilian city's companies exported or imported in a year, by product
 -- group (the code's first 4 digits), largest first, and to or from where. A city
 -- here is where the exporting or importing company is, not where the goods were

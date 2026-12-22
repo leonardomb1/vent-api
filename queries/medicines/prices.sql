@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The most a medicine may cost in Brazil, by its name or active substance: each
 -- presentation's factory and consumer price ceilings at 18% ICMS (São Paulo),
 -- cheapest first (CMED, Anvisa). No consumer price means hospitals alone buy it.

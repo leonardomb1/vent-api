@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Oil, fuels, ethanol and gas Brazil imports and exports, year by year: volume,
 -- value and average price. Volumes are in m³, natural gas in thousand m³; prices
 -- are the value over the volume, so what was paid at the border. Data from ANP.

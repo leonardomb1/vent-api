@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- An investment fund class's daily report from CVM, day by day: quota, net
 -- assets, the day's inflows, outflows and net flow, shareholders, and the
 -- quota's change from the day before (its daily return, before taxes). The CNPJ

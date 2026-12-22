@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds Brazilian listed companies (those filing statements with CVM in the last
 -- two years) by name or CNPJ: each match's CNPJ, CVM code, name and its latest
 -- annual and quarterly filing dates. Use the CNPJ with

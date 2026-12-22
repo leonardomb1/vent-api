@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The air in the 27 capitals at the latest hour measured, worst first, with the
 -- US AQI category. Data from Open-Meteo (CAMS, CC BY 4.0).
 

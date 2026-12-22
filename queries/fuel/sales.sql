@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Fuel sold in Brazil or one state, year by year and product, in thousand m³
 -- (million litres), since 1990. The year in progress stops at `last_month`. Data
 -- from ANP.

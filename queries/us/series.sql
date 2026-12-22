@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- The values of one US statistical series, newest first. Find its id with
 -- us/find_series. An EIA outlook series (STEO.) runs into the future: those are
 -- forecasts. BEA series come by year, quarter and month: choose one.

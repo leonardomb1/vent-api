@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One indicator of one country year by year since 1960, beside another country's.
 -- Find ids with world/find_indicator. Data from the World Bank (CC BY 4.0).
 

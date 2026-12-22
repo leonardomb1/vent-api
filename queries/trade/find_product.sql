@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds the code (NCM, 8 digits) of a traded product by words in its Portuguese
 -- or English name, with what Brazil exported and imported of it in the last 12
 -- months, most traded first. Use the code, or its first 2, 4 or 6 digits for a

@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Which Brazilian states export or import a product most in a year. An export
 -- counts where the goods were made or grown; ND is not declared, EX and ZN are
 -- goods of foreign or special origin. Data from MDIC (Comex Stat).

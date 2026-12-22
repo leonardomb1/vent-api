@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- Finds Brazilian government contracts by what they are for, largest first:
 -- buyer, supplier, value and term (PNCP). Values are as each body typed them.
 
