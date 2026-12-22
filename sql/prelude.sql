@@ -81,6 +81,9 @@ CREATE VIEW cnpj_partners AS SELECT * FROM 's3://vent-data/serve/cnpj_partners.p
 -- cnpj_partners sorted by partner: filter on partner (upper case; no accents) or partner_root to find what someone has a part in. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
 CREATE VIEW cnpj_partners_by_name AS SELECT * FROM 's3://vent-data/serve/cnpj_partners_by_name.parquet';
 
+-- Monthly average price of 70 commodities since 1960: oil; gas; coal; metals; grains; coffee; sugar; meat; timber; fertilizers. In dollars of the time. Source: World Bank (Pink Sheet). Licence: CC BY 4.0.
+CREATE VIEW commodity_prices AS SELECT * FROM 's3://vent-data/serve/commodity_prices.parquet';
+
 -- The same crops as each monthly Conab survey forecast them since 2017/18. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
 CREATE VIEW conab_crop_surveys AS SELECT * FROM 's3://vent-data/serve/conab_crop_surveys.parquet';
 
