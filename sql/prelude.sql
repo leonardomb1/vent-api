@@ -48,6 +48,12 @@ CREATE VIEW bcb_series AS SELECT * FROM 's3://vent-data/serve/bcb_series.parquet
 -- Banco Central SGS time series (Selic; IPCA; FX; credit). Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW bcb_sgs AS SELECT * FROM 's3://vent-data/serve/bcb_sgs.parquet';
 
+-- Import tariff of every product (NCM) in Brazil: Mercosur's common rate; the one applied and the one in force now. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
+CREATE VIEW br_import_tariffs AS SELECT * FROM 's3://vent-data/serve/br_import_tariffs.parquet';
+
+-- Lists that change Brazil's import tariff for a time; a quota or one kind of good. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
+CREATE VIEW br_tariff_exceptions AS SELECT * FROM 's3://vent-data/serve/br_tariff_exceptions.parquet';
+
 -- Brazilian state capitals. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
 CREATE VIEW capitals AS SELECT * FROM 's3://vent-data/serve/capitals.parquet';
 
@@ -137,6 +143,12 @@ CREATE VIEW ember_electricity AS SELECT * FROM 's3://vent-data/serve/ember_elect
 
 -- Home loans; all loans and savings held by each bank's branches in each municipality by month since 2010; in reais; a loan counts where its branch is. Source: Banco Central ESTBAN. Licence: Brazilian federal open data (attribution).
 CREATE VIEW estban_real_estate AS SELECT * FROM 's3://vent-data/serve/estban_real_estate.parquet';
+
+-- Each EU country's trade with countries outside the EU since 2018 by month and product (6 digits): euros and kg. Sorted by country: filter on year and country. Source: Eurostat (Comext). Licence: reuse with the source credited.
+CREATE VIEW eu_trade AS SELECT * FROM 's3://vent-data/serve/eu_trade/';
+
+-- Each EU country's trade with each country outside the EU by month since 2018; Eurostat's totals. Source: Eurostat (Comext). Licence: reuse with the source credited.
+CREATE VIEW eu_trade_countries AS SELECT * FROM 's3://vent-data/serve/eu_trade_countries.parquet';
 
 -- What farmers were paid by country; product; year and month since 1991. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
 CREATE VIEW fao_prices AS SELECT * FROM 's3://vent-data/serve/fao_prices.parquet';
@@ -237,11 +249,20 @@ CREATE VIEW trade_monthly AS SELECT * FROM 's3://vent-data/serve/trade_monthly/'
 -- Names of traded products in Portuguese and English and their wider groups (SH6; SH4; SH2). Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_ncm AS SELECT * FROM 's3://vent-data/serve/trade_ncm.parquet';
 
+-- Brazil's exports and imports since 1997 by month; customs office (port; airport; border); transport; product group and country. Filter on year. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
+CREATE VIEW trade_ports AS SELECT * FROM 's3://vent-data/serve/trade_ports/';
+
 -- Brazil's exports and imports since 1997 by month and product (NCM): kg; quantity; FOB dollars. 1000*usd/kg = average border price a tonne. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_products AS SELECT * FROM 's3://vent-data/serve/trade_products.parquet';
 
 -- Brazil's exports and imports since 1997 by month; state and country: kg and FOB dollars. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_states AS SELECT * FROM 's3://vent-data/serve/trade_states.parquet';
+
+-- The UK's trade since 2018 by month; product (6 digits) and country: pounds and kg. Source: HM Revenue & Customs. Licence: Open Government Licence v3.0.
+CREATE VIEW uk_trade AS SELECT * FROM 's3://vent-data/serve/uk_trade/';
+
+-- The UK's trade by month and country since 2018. Source: HM Revenue & Customs. Licence: Open Government Licence v3.0.
+CREATE VIEW uk_trade_countries AS SELECT * FROM 's3://vent-data/serve/uk_trade_countries.parquet';
 
 -- Every US bank the FDIC insures or insured: size; income; place; owner. open = still running. Source: FDIC BankFind. Licence: US government work (public domain).
 CREATE VIEW us_banks AS SELECT * FROM 's3://vent-data/serve/us_banks.parquet';
@@ -282,6 +303,9 @@ CREATE VIEW us_federal_debt AS SELECT * FROM 's3://vent-data/serve/us_federal_de
 -- US home price indices by state; metro area and region since 1975. Source: FHFA. Licence: US government work (public domain).
 CREATE VIEW us_home_prices AS SELECT * FROM 's3://vent-data/serve/us_home_prices.parquet';
 
+-- US import tariff by product (HTS): general; special and other rates; and the duties added since 2018 (added_duty). marked_ended is only what the schedule says: what was really paid is in us_trade_monthly. Source: US International Trade Commission. Licence: US government work (public domain).
+CREATE VIEW us_import_tariffs AS SELECT * FROM 's3://vent-data/serve/us_import_tariffs.parquet';
+
 -- US consumer prices; unemployment; jobs by sector; pay and job openings by month since 1950; and each state's unemployment and jobs. Source: US Bureau of Labor Statistics. Licence: US government work (public domain).
 CREATE VIEW us_labor_data AS SELECT * FROM 's3://vent-data/serve/us_labor_data.parquet';
 
@@ -305,6 +329,12 @@ CREATE VIEW us_trade_country_names AS SELECT * FROM 's3://vent-data/serve/us_tra
 
 -- US exports and imports since 2013 by month; product (10 digits) and country: dollars; quantity; duty charged. Tens of millions of rows sorted by code: filter on year and code; us_trade_products and us_trade_countries are smaller. Source: US Census Bureau. Licence: US government work (public domain).
 CREATE VIEW us_trade_monthly AS SELECT * FROM 's3://vent-data/serve/us_trade_monthly/';
+
+-- US ports' codes and names (Schedule D). Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_port_names AS SELECT * FROM 's3://vent-data/serve/us_trade_port_names.parquet';
+
+-- US exports and imports since 2013 by month; port; product (6 digits) and country; by sea and air. Filter on year. Source: US Census Bureau. Licence: US government work (public domain).
+CREATE VIEW us_trade_ports AS SELECT * FROM 's3://vent-data/serve/us_trade_ports/';
 
 -- US exports and imports since 2013 by month and 6-digit product; the same codes as the first 6 digits of trade_products' ncm. Source: US Census Bureau. Licence: US government work (public domain).
 CREATE VIEW us_trade_products AS SELECT * FROM 's3://vent-data/serve/us_trade_products.parquet';
@@ -341,3 +371,18 @@ CREATE VIEW weather_station_days AS SELECT * FROM 's3://vent-data/serve/weather_
 
 -- Where NOAA's hourly weather stations are. Join weather_station_days on station_id. Source: NOAA NCEI (GHCNh). Licence: US government work (public domain).
 CREATE VIEW weather_stations AS SELECT * FROM 's3://vent-data/serve/weather_stations.parquet';
+
+-- Trade between every two countries by product (6 digits; 2017 list) and year since 2017: dollars and tonnes. 89 million rows sorted by hs6: filter on year and hs6. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
+CREATE VIEW world_trade AS SELECT * FROM 's3://vent-data/serve/world_trade/';
+
+-- Names of the 6-digit products of world_trade. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
+CREATE VIEW world_trade_codes AS SELECT * FROM 's3://vent-data/serve/world_trade_codes.parquet';
+
+-- Country codes used in the world trade tables. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
+CREATE VIEW world_trade_country_names AS SELECT * FROM 's3://vent-data/serve/world_trade_country_names.parquet';
+
+-- What each country sold each other by year since 1995; all goods together. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
+CREATE VIEW world_trade_pairs AS SELECT * FROM 's3://vent-data/serve/world_trade_pairs.parquet';
+
+-- Each country's exports and imports by product group (4 digits; 1992 list) and year since 1995. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
+CREATE VIEW world_trade_products AS SELECT * FROM 's3://vent-data/serve/world_trade_products.parquet';
