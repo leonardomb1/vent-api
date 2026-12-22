@@ -72,6 +72,12 @@ CREATE VIEW census_housing AS SELECT * FROM 's3://vent-data/serve/census_housing
 -- Weekly long and short positions of producers; swap dealers; funds and others in US commodity futures since 2006. Source: CFTC Commitments of Traders. Licence: US government work (public domain).
 CREATE VIEW cftc_positions AS SELECT * FROM 's3://vent-data/serve/cftc_positions.parquet';
 
+-- Yearly accounts of Brazil's cities and states: every line of revenue and spending since 2014 (DCA). Source: Tesouro Nacional SICONFI. Licence: Brazilian federal open data (attribution).
+CREATE VIEW city_accounts AS SELECT * FROM 's3://vent-data/serve/city_accounts/';
+
+-- Finances of Brazil's cities and states: revenue; own taxes; spending by purpose; payroll; investment; loans and cash by year since 2014. Source: Tesouro Nacional SICONFI. Licence: Brazilian federal open data (attribution).
+CREATE VIEW city_finances AS SELECT * FROM 's3://vent-data/serve/city_finances.parquet';
+
 -- Rain; snow; highest and lowest temperature by station and day since 2020; mostly the US; Canada; Australia and Europe; 7 stations in Brazil and no rain there. Filter on year and station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
 CREATE VIEW climate_days AS SELECT * FROM 's3://vent-data/serve/climate_days/';
 
@@ -171,6 +177,9 @@ CREATE VIEW fao_prices AS SELECT * FROM 's3://vent-data/serve/fao_prices.parquet
 -- Crops and livestock by country since 1961: area; output; yield; animals. is_group marks regions: do not add them to countries. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
 CREATE VIEW fao_production AS SELECT * FROM 's3://vent-data/serve/fao_production.parquet';
 
+-- What each Brazilian city grows and raises: crops; herds and animal products by year since 1974 (PAM and PPM). Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
+CREATE VIEW farm_city AS SELECT * FROM 's3://vent-data/serve/farm_city/';
+
 -- Active fire detections (Brazil). Source: INPE. Licence: Brazilian federal open data (attribution).
 CREATE VIEW fires AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
 
@@ -179,6 +188,27 @@ CREATE VIEW focus AS SELECT * FROM 's3://vent-data/serve/focus.parquet';
 
 -- Brazilian national holidays. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
 CREATE VIEW holidays AS SELECT * FROM 's3://vent-data/serve/holidays.parquet';
+
+-- Brazil's main indicators from IBGE: prices; unemployment; pay; shops; services; industry and GDP; some by state. Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
+CREATE VIEW ibge_indicators AS SELECT * FROM 's3://vent-data/serve/ibge_indicators.parquet';
+
+-- Inflation (IPCA) by item; for Brazil and its 16 areas surveyed; month by month since 2012 with each item's weight. Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
+CREATE VIEW ipca_items AS SELECT * FROM 's3://vent-data/serve/ipca_items.parquet';
+
+-- Formal jobs in Brazil: hires and dismissals by month; state and activity (CNAE) since 2020 (Novo CAGED). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
+CREATE VIEW jobs_activity AS SELECT * FROM 's3://vent-data/serve/jobs_activity.parquet';
+
+-- Formal jobs in Brazil: hires and dismissals by month; city and section of the economy since 2020 (Novo CAGED). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
+CREATE VIEW jobs_city AS SELECT * FROM 's3://vent-data/serve/jobs_city.parquet';
+
+-- Formal jobs in Brazil: hires and dismissals and hiring pay by month; state and occupation (CBO) since 2020 (Novo CAGED). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
+CREATE VIEW jobs_occupation AS SELECT * FROM 's3://vent-data/serve/jobs_occupation.parquet';
+
+-- Formal jobs in Brazil on 31 December by year; city and activity (CNAE) since 2006 (RAIS). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
+CREATE VIEW jobs_stock AS SELECT * FROM 's3://vent-data/serve/jobs_stock/';
+
+-- Formal jobs in Brazil on 31 December by year; city and section of the economy since 2006 (RAIS). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
+CREATE VIEW jobs_stock_city AS SELECT * FROM 's3://vent-data/serve/jobs_stock_city.parquet';
 
 -- Minha Casa Minha Vida homes financed with FGTS by municipality and year since 2005. Source: Ministério das Cidades. Licence: Brazilian federal open data (attribution).
 CREATE VIEW mcmv_financing AS SELECT * FROM 's3://vent-data/serve/mcmv_financing.parquet';
