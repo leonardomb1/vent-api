@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- One commodity's monthly average price since 1960, newest first, in dollars of the
 -- time. Names are in commodities/prices. Data from the World Bank (Pink Sheet, CC BY
 -- 4.0).

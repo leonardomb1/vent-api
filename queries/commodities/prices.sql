@@ -1,3 +1,4 @@
+-- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- What the world's commodities cost now: the latest monthly average of 70 goods,
 -- oil, gas, metals, grains, coffee, meat, fertilizers, against a month, a year and
 -- five years before. In dollars of the time, not corrected for inflation. Data from
