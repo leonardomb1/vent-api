@@ -39,6 +39,9 @@ CREATE VIEW anp_trade AS SELECT * FROM 's3://vent-data/serve/anp_trade.parquet';
 -- Output of every oil and gas well in Brazil by month from 2005 to 2023-12: oil; condensate; gas; water. Source: ANP. Licence: Brazilian federal open data (attribution).
 CREATE VIEW anp_wells AS SELECT * FROM 's3://vent-data/serve/anp_wells.parquet';
 
+-- Dengue; chikungunya and Zika: probable cases and deaths by month and city; dengue since 2000. Source: DATASUS SINAN. Licence: Brazilian federal open data (attribution).
+CREATE VIEW arbovirus_city AS SELECT * FROM 's3://vent-data/serve/arbovirus_city/';
+
 -- Property-market series by state (uf; BR for the country): new loans; rates; loan-to-value; arrears; stock; homes financed. Source: Banco Central Mercado Imobiliário. Licence: Brazilian federal open data (attribution).
 CREATE VIEW bcb_real_estate AS SELECT * FROM 's3://vent-data/serve/bcb_real_estate.parquet';
 
@@ -47,6 +50,12 @@ CREATE VIEW bcb_series AS SELECT * FROM 's3://vent-data/serve/bcb_series.parquet
 
 -- Banco Central SGS time series (Selic; IPCA; FX; credit). Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW bcb_sgs AS SELECT * FROM 's3://vent-data/serve/bcb_sgs.parquet';
+
+-- Births in Brazil by year and city: cesareans; young and older mothers; premature; low weight; prenatal visits; since 1996. Source: DATASUS SINASC. Licence: Brazilian federal open data (attribution).
+CREATE VIEW births_city AS SELECT * FROM 's3://vent-data/serve/births_city/';
+
+-- Births in Brazil by month and state with the same counts as births_city since 1996. Source: DATASUS SINASC. Licence: Brazilian federal open data (attribution).
+CREATE VIEW births_state AS SELECT * FROM 's3://vent-data/serve/births_state/';
 
 -- Import tariff of every product (NCM) in Brazil: Mercosur's common rate; the one applied and the one in force now. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
 CREATE VIEW br_import_tariffs AS SELECT * FROM 's3://vent-data/serve/br_import_tariffs.parquet';
@@ -129,6 +138,12 @@ CREATE VIEW cvm_funds AS SELECT * FROM 's3://vent-data/serve/cvm_funds.parquet';
 -- Listed company financial statements (DFP/ITR). Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_statements AS SELECT * FROM 's3://vent-data/serve/cvm_statements.parquet';
 
+-- Deaths in Brazil by month; state; cause; sex and age group since 1996. Source: DATASUS SIM. Licence: Brazilian federal open data (attribution).
+CREATE VIEW deaths_state AS SELECT * FROM 's3://vent-data/serve/deaths_state/';
+
+-- ICD-10 codes of diseases and causes of death with their names in Portuguese. Source: DATASUS. Licence: Brazilian federal open data (attribution).
+CREATE VIEW disease_codes AS SELECT * FROM 's3://vent-data/serve/disease_codes.parquet';
+
 -- Euro reference rates of some 40 currencies each business day since 1999. Source: European Central Bank. Licence: free with the ECB credited.
 CREATE VIEW ecb_fx AS SELECT * FROM 's3://vent-data/serve/ecb_fx.parquet';
 
@@ -203,6 +218,9 @@ CREATE VIEW ons_power_cost AS SELECT * FROM 's3://vent-data/serve/ons_power_cost
 
 -- ONS reservoir levels. Source: ONS. Licence: ONS open data (attribution).
 CREATE VIEW ons_reservoirs AS SELECT * FROM 's3://vent-data/serve/ons_reservoirs.parquet';
+
+-- People of each Brazilian city by year; sex and age group since 2000 (health ministry estimates). Source: DATASUS. Licence: Brazilian federal open data (attribution).
+CREATE VIEW population_ages AS SELECT * FROM 's3://vent-data/serve/population_ages.parquet';
 
 -- Official daily FX rates (PTAX). Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW ptax AS SELECT * FROM 's3://vent-data/serve/ptax.parquet';
