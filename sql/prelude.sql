@@ -249,6 +249,9 @@ CREATE VIEW ons_power_cost AS SELECT * FROM 's3://vent-data/serve/ons_power_cost
 -- ONS reservoir levels. Source: ONS. Licence: ONS open data (attribution).
 CREATE VIEW ons_reservoirs AS SELECT * FROM 's3://vent-data/serve/ons_reservoirs.parquet';
 
+-- Government tenders in all of Brazil still taking offers: buyer; city; what for; estimated value; closing time (Brasília) and link. Filter on closes_at, as the list is refreshed three times a day. Source: PNCP. Licence: Brazilian federal open data (attribution).
+CREATE VIEW open_tenders AS SELECT * FROM 's3://vent-data/serve/open_tenders.parquet';
+
 -- People of each Brazilian city by year; sex and age group since 2000 (health ministry estimates). Source: DATASUS. Licence: Brazilian federal open data (attribution).
 CREATE VIEW population_ages AS SELECT * FROM 's3://vent-data/serve/population_ages.parquet';
 
@@ -278,6 +281,15 @@ CREATE VIEW sinapi AS SELECT * FROM 's3://vent-data/serve/sinapi.parquet';
 
 -- Where every table here comes from: its source, licence and refresh.
 CREATE VIEW sources AS SELECT * FROM 's3://vent-data/serve/sources.parquet';
+
+-- What São Paulo state's cities (but the capital) take in by month; tax or transfer and fund since 2008. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_city_income AS SELECT * FROM 's3://vent-data/serve/sp_city_income/';
+
+-- Every line of what São Paulo state's cities (but the capital) spend since 2008: supplier; purpose; how bought; description. Hundreds of millions of rows sorted by municipality_id: filter on year; municipality_id and stage; never add stages up. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_city_spending AS SELECT * FROM 's3://vent-data/serve/sp_city_spending/';
+
+-- What each city body in São Paulo state (but the capital) committed to and paid each supplier by year since 2008; payroll left out. Sorted by supplier_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_city_suppliers AS SELECT * FROM 's3://vent-data/serve/sp_city_suppliers.parquet';
 
 -- Property transfers in São Paulo city since 2006 from the ITBI tax: address; declared price; areas; use; year built; financing. The city alone; the rest of the state has no such file. Source: Prefeitura de São Paulo. Licence: municipal open data published by Lei 18.161/2024 (attribution).
 CREATE VIEW sp_itbi AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
