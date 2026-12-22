@@ -14,8 +14,8 @@ PARAM n INT DEFAULT 30;
 
 SELECT CASE WHEN supplier_kind = 'company' THEN substr(supplier_id, 1, 8) ELSE supplier_id END AS supplier_root, max(supplier) AS supplier, supplier_kind,
        sum(paid_brl) AS paid_brl, sum(committed_brl) AS committed_brl, sum(payments) AS payments, max(last_paid_on) AS last_paid_on, count(DISTINCT body) AS bodies
-FROM 's3://vent-data/serve/sp_city_suppliers.parquet'
-WHERE municipality_id = $municipality_id AND year = $year
+FROM 's3://vent-data/lake/sp_city_suppliers/${year}.parquet'
+WHERE municipality_id = $municipality_id
 GROUP BY CASE WHEN supplier_kind = 'company' THEN substr(supplier_id, 1, 8) ELSE supplier_id END, CASE WHEN supplier_kind = 'company' THEN '' ELSE supplier END, supplier_kind
 ORDER BY paid_brl DESC
 LIMIT $n;
