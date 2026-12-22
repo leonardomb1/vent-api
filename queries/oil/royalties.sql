@@ -1,6 +1,7 @@
 -- Oil and gas royalties due to each Brazilian city in a year, largest first, in
 -- reais; without the special share (participação especial) of the richest fields.
--- 2025 stops where ANP's file does. Data from ANP and IBGE.
+-- A month is the one of the production, paid two months later, so the current year
+-- is partial: last_month says how far it goes. Data from ANP and IBGE.
 
 -- The year they were due for, from 2009.
 PARAM year INT DEFAULT 2024;
