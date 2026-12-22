@@ -249,6 +249,18 @@ CREATE VIEW us_bea_data AS SELECT * FROM 's3://vent-data/serve/us_bea_data.parqu
 -- What each series of the US national accounts measures. Join us_bea_data on series_id. Source: BEA (NIPA). Licence: US government work (public domain).
 CREATE VIEW us_bea_series AS SELECT * FROM 's3://vent-data/serve/us_bea_series.parquet';
 
+-- Companies that report to the US SEC: name; tickers; exchange; industry code (SIC); place. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
+CREATE VIEW us_companies AS SELECT * FROM 's3://vent-data/serve/us_companies.parquet';
+
+-- The main lines of US listed companies' accounts by year and quarter since 2009: revenue; profit; cash flow; assets; debt. In dollars; companies that report in another currency are only in us_company_facts. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
+CREATE VIEW us_company_accounts AS SELECT * FROM 's3://vent-data/serve/us_company_accounts.parquet';
+
+-- What each accounting concept in us_company_facts is. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
+CREATE VIEW us_company_concepts AS SELECT * FROM 's3://vent-data/serve/us_company_concepts.parquet';
+
+-- Every figure of US listed companies' reports since 2009; 55 million rows sorted by cik and concept: filter on cik. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
+CREATE VIEW us_company_facts AS SELECT * FROM 's3://vent-data/serve/us_company_facts.parquet';
+
 -- Disasters the US declared since 1953 by county. Source: OpenFEMA. Licence: US government work (public domain).
 CREATE VIEW us_disasters AS SELECT * FROM 's3://vent-data/serve/us_disasters.parquet';
 
