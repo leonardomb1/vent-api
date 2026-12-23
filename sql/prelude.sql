@@ -69,7 +69,7 @@ CREATE VIEW brazil_grain_trade AS SELECT * FROM 's3://vent-data/serve/brazil_gra
 -- What Brazilian soy costs at the farm; in transport and landed in Shanghai and Hamburg; by route and quarter since 2006. Source: USDA AMS. Licence: US government work (public domain).
 CREATE VIEW brazil_soy_costs AS SELECT * FROM 's3://vent-data/serve/brazil_soy_costs.parquet';
 
--- Brazilian state capitals. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
+-- Brazilian state capitals. Source: Own list; codes from IBGE. Licence: own work.
 CREATE VIEW capitals AS SELECT * FROM 's3://vent-data/serve/capitals.parquet';
 
 -- 2022 Census homes of each municipality by tenure (owned; rented; lent; vacant; seasonal) and type. Source: IBGE Censo 2022. Licence: Brazilian federal open data (attribution).
@@ -204,7 +204,7 @@ CREATE VIEW focus AS SELECT * FROM 's3://vent-data/serve/focus.parquet';
 -- Mergers of black holes and neutron stars heard by LIGO; Virgo and KAGRA: masses in Suns; distance. Source: GWOSC. Licence: CC BY 4.0.
 CREATE VIEW gravitational_waves AS SELECT * FROM 's3://vent-data/serve/gravitational_waves.parquet';
 
--- Brazilian national holidays. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
+-- Brazil's national holidays and the federal government's optional days off (ponto facultativo) by day; 2003 to 2060. Source: Worked out from federal law. Licence: Brazilian public law (no copyright).
 CREATE VIEW holidays AS SELECT * FROM 's3://vent-data/serve/holidays.parquet';
 
 -- Brazil's main indicators from IBGE: prices; unemployment; pay; shops; services; industry and GDP; some by state. Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
@@ -246,7 +246,7 @@ CREATE VIEW municipal_economy AS SELECT * FROM 's3://vent-data/serve/municipal_e
 -- Brazilian municipalities with state and IBGE regions; join key municipality_id. Source: IBGE localidades API. Licence: Brazilian federal open data (attribution).
 CREATE VIEW municipalities AS SELECT * FROM 's3://vent-data/serve/municipalities.parquet';
 
--- ONS energy balance. Source: ONS. Licence: ONS open data (attribution).
+-- ONS energy balance. Source: ONS. Licence: CC BY 4.0.
 CREATE VIEW ons_balance AS SELECT * FROM 's3://vent-data/serve/ons_balance.parquet';
 
 -- Power Brazil sent to (positive) or took from (negative) Argentina; Uruguay and Paraguay each hour. Source: ONS. Licence: CC BY (attribution).
@@ -255,7 +255,7 @@ CREATE VIEW ons_foreign_exchange AS SELECT * FROM 's3://vent-data/serve/ons_fore
 -- Every generating unit in Brazil's grid: plant; fuel; owner; capacity; start and retirement. Source: ONS. Licence: CC BY (attribution).
 CREATE VIEW ons_generators AS SELECT * FROM 's3://vent-data/serve/ons_generators.parquet';
 
--- ONS electricity load. Source: ONS. Licence: ONS open data (attribution).
+-- ONS electricity load. Source: ONS. Licence: CC BY 4.0.
 CREATE VIEW ons_load AS SELECT * FROM 's3://vent-data/serve/ons_load.parquet';
 
 -- Output of each power plant in Brazil's grid by day since 2000: energy; peak; hours measured. Source: ONS. Licence: CC BY (attribution).
@@ -267,7 +267,7 @@ CREATE VIEW ons_plant_hours AS SELECT * FROM 's3://vent-data/serve/ons_plant_hou
 -- Marginal cost of power (CMO) by region each half hour since 2020 in R$/MWh; not the market price (PLD). Source: ONS. Licence: CC BY (attribution).
 CREATE VIEW ons_power_cost AS SELECT * FROM 's3://vent-data/serve/ons_power_cost.parquet';
 
--- ONS reservoir levels. Source: ONS. Licence: ONS open data (attribution).
+-- ONS reservoir levels. Source: ONS. Licence: CC BY 4.0.
 CREATE VIEW ons_reservoirs AS SELECT * FROM 's3://vent-data/serve/ons_reservoirs.parquet';
 
 -- Government tenders in all of Brazil still taking offers: buyer; city; what for; estimated value; closing time (Brasília) and link. Filter on closes_at, as the list is refreshed three times a day. Source: PNCP. Licence: Brazilian federal open data (attribution).
