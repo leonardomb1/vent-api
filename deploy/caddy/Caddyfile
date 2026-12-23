@@ -1,6 +1,6 @@
 # A Caddy of its own in front of the vent API, separate from the
 # production Caddy. Its only way in is the Cloudflare tunnel `vent`
-# (vent.greencrest.com.br), whose connector runs on the host network and reaches
+# (vent.greencrest.com.br, and the website's names below), whose connector runs on the host network and reaches
 # it on 127.0.0.1:50205 in plain HTTP. Nothing listens on a public address.
 # HTTP/1.1 only (no TLS here, so no HTTP/2 or QUIC).
 #
@@ -37,4 +37,29 @@ http://:50205 {
 		health_timeout 1s
 		fail_duration 5s
 	}
+}
+
+# The website (~/remote/greencrest-site), a systemd user service on 50320.
+http://greencrest.com.br:50205 {
+	bind tcp4/127.0.0.1
+	log {
+		output file /logs/site.log {
+			roll_size 50MiB
+			roll_keep 5
+		}
+	}
+	# The scheme the visitor used, as the tunnel tells it.
+	@plain header X-Forwarded-Proto http
+	redir @plain https://greencrest.com.br{uri} permanent
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:50320 {
+		header_up X-Forwarded-For {client_ip}
+		lb_try_duration 5s
+		lb_try_interval 100ms
+	}
+}
+
+http://www.greencrest.com.br:50205 {
+	bind tcp4/127.0.0.1
+	redir https://greencrest.com.br{uri} permanent
 }

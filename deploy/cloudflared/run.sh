@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Starts one connector (replica) of the Cloudflare tunnel `vent`, which carries
-# only vent.greencrest.com.br, separate from the production tunnel: container
+# vent.greencrest.com.br and the website (greencrest.com.br and www), separate from
+# the production tunnel: container
 # vent-cloudflared-N, post-quantum to the edge like production's, its token read
-# from secrets/cloudflared.token (one line, mode 600). The tunnel's route sends the name to
+# from secrets/cloudflared.token (one line, mode 600). The tunnel's routes send the names to
 # http://127.0.0.1:50205 on every connector, here vent-caddy's tunnel
 # listener, so it runs on the host network. It comes back
 # after a reboot. Prometheus reads its metrics on the monitoring network's
