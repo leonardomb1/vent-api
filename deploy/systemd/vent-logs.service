@@ -1,0 +1,6 @@
+[Unit]
+Description=Set the vents' logs aside and delete those past six months
+
+[Service]
+Type=oneshot
+ExecStart=%h/remote/vent-api/deploy/logs.sh

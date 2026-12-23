@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily upkeep of the vents' logs
+
+[Timer]
+OnCalendar=*-*-* 00:07:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

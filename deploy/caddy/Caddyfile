@@ -8,6 +8,8 @@
 # connector's address after it) is read from the right past the trusted hop,
 # and vent gets one address in it: the client Caddy found. Requests go to the
 # vent instance with the fewest in flight, the healthy ones only.
+# Access logs are kept six months and hold no query strings, as the website's
+# privacy policy says.
 {
 	admin off
 	auto_https off
@@ -23,9 +25,21 @@ http://:50205 {
 	log {
 		output file /logs/tunnel.log {
 			roll_size 50MiB
-			roll_keep 5
+			roll_interval 24h
+			roll_keep 1000
+			roll_keep_for 4392h
+		}
+		format filter {
+			request>uri regexp \?.* ""
+			request>headers>Referer regexp \?.* ""
 		}
 	}
+	# A key sent in the clear can be read on the way: refused rather than sent on
+	# to https, so a client that does it is noticed. Callers on this host have no
+	# such header and are let in.
+	@plain header X-Forwarded-Proto http
+	header @plain Content-Type application/json
+	respond @plain `{"error":{"status":403,"code":"https_required","msg":"use https://vent.greencrest.com.br"}}` 403
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:50203 127.0.0.1:50204 {
 		header_up X-Forwarded-For {client_ip}
@@ -45,7 +59,13 @@ http://greencrest.com.br:50205 {
 	log {
 		output file /logs/site.log {
 			roll_size 50MiB
-			roll_keep 5
+			roll_interval 24h
+			roll_keep 1000
+			roll_keep_for 4392h
+		}
+		format filter {
+			request>uri regexp \?.* ""
+			request>headers>Referer regexp \?.* ""
 		}
 	}
 	# The scheme the visitor used, as the tunnel tells it.
@@ -54,7 +74,7 @@ http://greencrest.com.br:50205 {
 	encode zstd gzip
 	# Set as the answer leaves, after it is compressed (encode skips no-transform).
 	# Without it Cloudflare rewrites the e-mail address and the page breaks.
-	@page path / /en /fontes /en/sources
+	@page path / /en /fontes /en/sources /privacidade /termos /en/privacy /en/terms
 	header @page {
 		Cache-Control "no-cache, no-transform"
 		defer
