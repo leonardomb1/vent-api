@@ -1,16 +1,16 @@
 -- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
 -- How closely the Southeast/Midwest's daily electricity load follows São
--- Paulo's daily maximum temperature, year by year: Pearson's r over the year's
+-- Paulo's daily maximum temperature (Congonhas airport), year by year since 2020: Pearson's r over the year's
 -- days (1 moves together, 0 unrelated), and the load on the hottest days
--- against the rest. Data from ONS and Open-Meteo (ERA5).
+-- against the rest. Data from ONS and NOAA.
 
 -- The first year.
-PARAM from_year INT DEFAULT 2000;
+PARAM from_year INT DEFAULT 2020;
 
 WITH days AS (
   SELECT year(l.date) AS year, l.load_mwavg AS x, w.max_c AS y
   FROM 's3://vent-data/serve/ons_load.parquet' l
-  JOIN 's3://vent-data/serve/weather_daily.parquet' w ON w.date = l.date AND w.pos = 24
+  JOIN (SELECT date, max_c FROM 's3://vent-data/serve/weather_station_days/' WHERE station_id = 'BRI0000SBSP' AND max_c IS NOT NULL) w ON w.date = l.date
   WHERE l.subsystem = 'SE' AND year(l.date) >= $from_year
 ),
 stats AS (
