@@ -132,30 +132,6 @@ CREATE VIEW cnpj_partners_by_name AS SELECT * FROM 's3://vent-data/serve/cnpj_pa
 -- Monthly average price of 70 commodities since 1960: oil; gas; coal; metals; grains; coffee; sugar; meat; timber; fertilizers. In dollars of the time. Source: World Bank (Pink Sheet). Licence: CC BY 4.0.
 CREATE VIEW commodity_prices AS SELECT * FROM 's3://vent-data/serve/commodity_prices.parquet';
 
--- The same crops as each monthly Conab survey forecast them since 2017/18. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_crop_surveys AS SELECT * FROM 's3://vent-data/serve/conab_crop_surveys.parquet';
-
--- Area and output of each grain by Brazilian state and harvest since 1976/77 and coffee since 2001; latest years are forecasts. Cotton is listed three ways (seed cotton; lint; seed): do not add them. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_crops AS SELECT * FROM 's3://vent-data/serve/conab_crops.parquet';
-
--- What a truck costs between Brazilian cities; by month since 2014; in R$ a tonne. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_freight AS SELECT * FROM 's3://vent-data/serve/conab_freight.parquet';
-
--- Prices of farm products and inputs by Brazilian state and month in R$/kg. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_prices_monthly AS SELECT * FROM 's3://vent-data/serve/conab_prices_monthly.parquet';
-
--- Prices of farm products and inputs by Brazilian city and week in R$/kg: received or paid by the farmer; wholesale; retail. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_prices_weekly AS SELECT * FROM 's3://vent-data/serve/conab_prices_weekly.parquet';
-
--- Grain the Brazilian government itself holds; by city and month in tonnes. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_stocks AS SELECT * FROM 's3://vent-data/serve/conab_stocks.parquet';
-
--- Sugarcane; sugar and ethanol by Brazilian state and crop year since 2005/06. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_sugarcane AS SELECT * FROM 's3://vent-data/serve/conab_sugarcane.parquet';
-
--- Brazil's supply and use of cotton; rice; beans; corn; soy and wheat by crop year in thousand tonnes. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
-CREATE VIEW conab_supply AS SELECT * FROM 's3://vent-data/serve/conab_supply.parquet';
-
 -- CVM fund class providers: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_fund_class_providers AS SELECT * FROM 's3://vent-data/serve/cvm_fund_class_providers.parquet';
 
@@ -209,12 +185,6 @@ CREATE VIEW eu_trade AS SELECT * FROM 's3://vent-data/serve/eu_trade/';
 
 -- Each EU country's trade with each country outside the EU by month since 2018; Eurostat's totals. Source: Eurostat (Comext). Licence: reuse with the source credited.
 CREATE VIEW eu_trade_countries AS SELECT * FROM 's3://vent-data/serve/eu_trade_countries.parquet';
-
--- What farmers were paid by country; product; year and month since 1991. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
-CREATE VIEW fao_prices AS SELECT * FROM 's3://vent-data/serve/fao_prices.parquet';
-
--- Crops and livestock by country since 1961: area; output; yield; animals. is_group marks regions: do not add them to countries. Source: FAO FAOSTAT. Licence: CC BY 4.0; not to be used to promote a business.
-CREATE VIEW fao_production AS SELECT * FROM 's3://vent-data/serve/fao_production.parquet';
 
 -- What each Brazilian city grows and raises: crops; herds and animal products by year since 1974 (PAM and PPM). Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
 CREATE VIEW farm_city AS SELECT * FROM 's3://vent-data/serve/farm_city/';

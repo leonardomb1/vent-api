@@ -1,32 +1,30 @@
 -- @http returns=json,ndjson,csv,tsv,arrow,parquet,xlsx
--- A grain at a glance: its world price, what farmers get in Brazil, Brazil's harvest,
--- use, exports and stocks this season and last, exports so far this year and who buys
--- them, the world's largest producers, exporters and stocks, and what China has bought
--- in the US. One line a figure, with its period and source. Conab's figures may not be
--- used for profit. World Bank, Conab, MDIC and USDA.
+-- A grain at a glance: its world price, Brazil's harvest, use, exports and stocks this
+-- season against the last, exports in the last 12 months and who buys them, the world's
+-- largest producers, exporters and stocks, and what China has bought in the US. One line
+-- a figure, with its period and source. For beans, Brazil's trade alone. World Bank,
+-- MDIC and USDA.
 
 -- soy, corn, wheat, rice or beans.
 PARAM grain STRING DEFAULT 'soy';
 
-WITH names (grain, world_name, conab, usda, trade, us_name) AS (
-  VALUES ('soy', 'Soybeans', 'SOJA', 'Oilseed, Soybean', 'soybeans', 'Soybeans'), ('corn', 'Maize', 'MILHO', 'Corn', 'corn', 'Corn'), ('wheat', 'Wheat, US HRW', 'TRIGO', 'Wheat', 'wheat', 'Wheat'),
-         ('rice', 'Rice, Thai 5%', 'ARROZ', 'Rice, Milled', 'rice', '-'), ('beans', '-', 'FEIJAO', '-', 'beans', '-')
+WITH names (grain, world_name, usda, trade, us_name) AS (
+  VALUES ('soy', 'Soybeans', 'Oilseed, Soybean', 'soybeans', 'Soybeans'), ('corn', 'Maize', 'Corn', 'corn', 'Corn'), ('wheat', 'Wheat, US HRW', 'Wheat', 'wheat', 'Wheat'),
+         ('rice', 'Rice, Thai 5%', 'Rice, Milled', 'rice', '-'), ('beans', '-', '-', 'beans', '-')
 ),
 k AS (SELECT * FROM names WHERE grain = CASE lower($grain) WHEN 'soja' THEN 'soy' WHEN 'soybeans' THEN 'soy' WHEN 'milho' THEN 'corn' WHEN 'maize' THEN 'corn' WHEN 'trigo' THEN 'wheat' WHEN 'arroz' THEN 'rice' WHEN 'feijao' THEN 'beans' ELSE lower($grain) END),
 wp AS (
   SELECT p.month, p.price, p.unit, lag(p.price, 12) OVER (ORDER BY p.month) AS before, row_number() OVER (ORDER BY p.month DESC) AS back
   FROM 's3://vent-data/serve/commodity_prices.parquet' p JOIN k ON p.commodity = k.world_name
 ),
-fp AS (
-  SELECT p.month, median(p.brl_per_kg) AS brl_kg, row_number() OVER (ORDER BY p.month DESC) AS back
-  FROM 's3://vent-data/serve/conab_prices_monthly.parquet' p JOIN k ON p.product = k.conab WHERE p.level = 'received by farmer' GROUP BY p.month
-),
-s AS (
-  SELECT s.*, row_number() OVER (ORDER BY s.crop_year DESC) AS back FROM 's3://vent-data/serve/conab_supply.parquet' s JOIN k ON s.product = k.conab
+b AS (
+  SELECT u.market_year, u.measure, CASE WHEN u.unit LIKE '%1000 MT%' THEN u.value / 1000 ELSE u.value END AS v, dense_rank() OVER (ORDER BY u.market_year DESC) AS back
+  FROM 's3://vent-data/serve/usda_psd.parquet' u JOIN k ON u.commodity = k.usda
+  WHERE u.country = 'Brazil' AND u.measure IN ('Production', 'Domestic Consumption', 'Exports', 'Imports', 'Ending Stocks')
 ),
 sl AS (
-  SELECT back, crop_year, l.n, l.metric, CASE l.n WHEN 1 THEN output_thousand_t WHEN 2 THEN use_thousand_t WHEN 3 THEN exports_thousand_t WHEN 4 THEN imports_thousand_t ELSE closing_stock_thousand_t END / 1000 AS v
-  FROM s CROSS JOIN (VALUES (1, 'harvest'), (2, 'use in Brazil'), (3, 'exports'), (4, 'imports'), (5, 'closing stock')) AS l(n, metric) WHERE back <= 2
+  SELECT b.back, CAST(b.market_year AS VARCHAR) || '/' || CAST(b.market_year + 1 AS VARCHAR) AS season, l.n, l.metric, b.v
+  FROM b JOIN (VALUES (1, 'harvest', 'Production'), (2, 'use in Brazil', 'Domestic Consumption'), (3, 'exports', 'Exports'), (4, 'imports', 'Imports'), (5, 'closing stock', 'Ending Stocks')) AS l(n, metric, measure) ON l.measure = b.measure WHERE b.back <= 2
 ),
 t AS (
   SELECT t.month, t.country, sum(t.tonnes) / 1e6 AS mt, sum(CAST(t.usd AS DOUBLE)) / 1e9 AS bn
@@ -56,9 +54,7 @@ us AS (
 ),
 lines AS (
   SELECT 10 AS o, 'price' AS topic, 'world price' AS figure, round(price, 2) AS value, unit, CAST(month AS VARCHAR) AS period, round(100 * (price / before - 1), 1) AS change_pct, 'World Bank' AS source FROM wp WHERE back = 1
-  UNION ALL SELECT 11, 'price', 'paid to farmers in Brazil, middle state', round(brl_kg * 1000, 2), 'BRL a tonne', CAST(month AS VARCHAR), NULL, 'Conab' FROM fp WHERE back = 1
-  UNION ALL SELECT 12, 'price', 'paid to farmers in Brazil, middle state', round(brl_kg * 60, 2), 'BRL a 60 kg sack', CAST(month AS VARCHAR), NULL, 'Conab' FROM fp WHERE back = 1
-  UNION ALL SELECT 20 + a.n, 'Brazil this season', a.metric, round(a.v, 2), 'million tonnes', a.crop_year, round(100 * (a.v / NULLIF(b.v, 0) - 1), 1), 'Conab' FROM sl a LEFT JOIN sl b ON b.n = a.n AND b.back = 2 WHERE a.back = 1
+  UNION ALL SELECT 20 + a.n, 'Brazil this season', a.metric, round(a.v, 2), 'million tonnes', a.season, round(100 * (a.v / NULLIF(b.v, 0) - 1), 1), 'USDA' FROM sl a LEFT JOIN sl b ON b.n = a.n AND b.back = 2 WHERE a.back = 1
   UNION ALL SELECT 30, 'Brazil exports, last 12 months', 'all countries', round(mt, 2), 'million tonnes', 'to ' || CAST(m AS VARCHAR), round(100 * (mt / mt_before - 1), 1), 'MDIC' FROM yr
   UNION ALL SELECT 31, 'Brazil exports, last 12 months', 'all countries', round(bn, 2), 'USD billion', 'to ' || CAST(m AS VARCHAR), NULL, 'MDIC' FROM yr
   UNION ALL SELECT 32, 'Brazil exports, last 12 months', 'average price', round(1000 * bn / NULLIF(mt, 0), 2), 'USD a tonne', 'to ' || CAST(m AS VARCHAR), NULL, 'MDIC' FROM yr
