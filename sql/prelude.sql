@@ -168,11 +168,17 @@ CREATE VIEW cvm_statements AS SELECT * FROM 's3://vent-data/serve/cvm_statements
 -- Deaths in Brazil by month; state; cause; sex and age group since 1996. Source: DATASUS SIM. Licence: Brazilian federal open data (attribution).
 CREATE VIEW deaths_state AS SELECT * FROM 's3://vent-data/serve/deaths_state/';
 
+-- Galaxies; nebulae and star clusters of the NGC; IC and Messier catalogues. Source: OpenNGC (Mattia Verga). Licence: CC BY-SA 4.0 (share alike).
+CREATE VIEW deep_sky AS SELECT * FROM 's3://vent-data/serve/deep_sky.parquet';
+
 -- ICD-10 codes of diseases and causes of death with their names in Portuguese. Source: DATASUS. Licence: Brazilian federal open data (attribution).
 CREATE VIEW disease_codes AS SELECT * FROM 's3://vent-data/serve/disease_codes.parquet';
 
 -- Euro reference rates of some 40 currencies each business day since 1999. Source: European Central Bank. Licence: free with the ECB credited.
 CREATE VIEW ecb_fx AS SELECT * FROM 's3://vent-data/serve/ecb_fx.parquet';
+
+-- Eclipses of the Sun and Moon from 1901 to 2100 with kind; time (UTC) and place. Source: NASA GSFC (Fred Espenak). Licence: free to reproduce with credit.
+CREATE VIEW eclipses AS SELECT * FROM 's3://vent-data/serve/eclipses.parquet';
 
 -- Values of EIA's energy series: petroleum; gas; US electricity (plants by year); the monthly price outlook with forecasts; energy by country. 32 million rows sorted by series_id: filter on it. Source: EIA bulk files. Licence: US government work (public domain).
 CREATE VIEW eia_data AS SELECT * FROM 's3://vent-data/serve/eia_data.parquet';
@@ -213,6 +219,9 @@ CREATE VIEW fires AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
 -- Focus market expectations. Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW focus AS SELECT * FROM 's3://vent-data/serve/focus.parquet';
 
+-- Mergers of black holes and neutron stars heard by LIGO; Virgo and KAGRA: masses in Suns; distance. Source: GWOSC. Licence: CC BY 4.0.
+CREATE VIEW gravitational_waves AS SELECT * FROM 's3://vent-data/serve/gravitational_waves.parquet';
+
 -- Brazilian national holidays. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
 CREATE VIEW holidays AS SELECT * FROM 's3://vent-data/serve/holidays.parquet';
 
@@ -236,6 +245,9 @@ CREATE VIEW jobs_stock AS SELECT * FROM 's3://vent-data/serve/jobs_stock/';
 
 -- Formal jobs in Brazil on 31 December by year; city and section of the economy since 2006 (RAIS). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
 CREATE VIEW jobs_stock_city AS SELECT * FROM 's3://vent-data/serve/jobs_stock_city.parquet';
+
+-- Magnetic storm index Kp and ap each three hours since 1932 with NOAA's G class. Source: GFZ Helmholtz Centre for Geosciences. Licence: CC BY 4.0.
+CREATE VIEW kp_index AS SELECT * FROM 's3://vent-data/serve/kp_index.parquet';
 
 -- Minha Casa Minha Vida homes financed with FGTS by municipality and year since 2005. Source: Ministério das Cidades. Licence: Brazilian federal open data (attribution).
 CREATE VIEW mcmv_financing AS SELECT * FROM 's3://vent-data/serve/mcmv_financing.parquet';
@@ -306,6 +318,9 @@ CREATE VIEW sanctions AS SELECT * FROM 's3://vent-data/serve/sanctions.parquet';
 -- Construction cost per square metre by state since 1986 in reais; materials and labour. Source: IBGE SINAPI. Licence: Brazilian federal open data (attribution).
 CREATE VIEW sinapi AS SELECT * FROM 's3://vent-data/serve/sinapi.parquet';
 
+-- The Sun's X-ray flares with their class since December 2026; one row a satellite that saw it. Source: NOAA Space Weather Prediction Center. Licence: US government work (public domain).
+CREATE VIEW solar_flares AS SELECT * FROM 's3://vent-data/serve/solar_flares.parquet';
+
 -- Where every table here comes from: its source, licence and refresh.
 CREATE VIEW sources AS SELECT * FROM 's3://vent-data/serve/sources.parquet';
 
@@ -329,6 +344,24 @@ CREATE VIEW sp_itbi AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
 
 -- Every offer in the tenders of São Paulo state's cities (but the capital) 2018 to 2025: lot; bidder; price; who won. price_of says whether offer_brl is for one unit or the lot. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
 CREATE VIEW sp_tender_offers AS SELECT * FROM 's3://vent-data/serve/sp_tender_offers/';
+
+-- Every rocket launch since 1942: day; rocket; mission; agency; site and outcome. For launches to orbit and beyond take kind IN ('orbital'; 'deep space'). Source: GCAT (Jonathan McDowell). Licence: CC BY 4.0.
+CREATE VIEW space_launches AS SELECT * FROM 's3://vent-data/serve/space_launches.parquet';
+
+-- Satellites; rocket stages and debris: owner; country; orbit; mass and whether still up (status). Source: GCAT (Jonathan McDowell). Licence: CC BY 4.0.
+CREATE VIEW space_objects AS SELECT * FROM 's3://vent-data/serve/space_objects.parquet';
+
+-- NOAA's space weather watches; warnings and alerts since December 2026. Source: NOAA Space Weather Prediction Center. Licence: US government work (public domain).
+CREATE VIEW space_weather_alerts AS SELECT * FROM 's3://vent-data/serve/space_weather_alerts.parquet';
+
+-- NOAA's space weather scales for today and the chance of storms in the next three days. Source: NOAA Space Weather Prediction Center. Licence: US government work (public domain).
+CREATE VIEW space_weather_days AS SELECT * FROM 's3://vent-data/serve/space_weather_days.parquet';
+
+-- Kp index each three hours of the last week and forecast for three days. Source: NOAA Space Weather Prediction Center. Licence: US government work (public domain).
+CREATE VIEW space_weather_kp AS SELECT * FROM 's3://vent-data/serve/space_weather_kp.parquet';
+
+-- 120 thousand stars: name; constellation; brightness; distance in light years; type. Source: HYG database (David Nash). Licence: CC BY-SA 4.0 (share alike).
+CREATE VIEW stars AS SELECT * FROM 's3://vent-data/serve/stars.parquet';
 
 -- Tesouro Direto prices and rates. Source: Tesouro Nacional. Licence: Brazilian federal open data (attribution).
 CREATE VIEW tesouro AS SELECT * FROM 's3://vent-data/serve/tesouro.parquet';
