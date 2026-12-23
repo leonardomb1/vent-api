@@ -52,6 +52,13 @@ http://greencrest.com.br:50205 {
 	@plain header X-Forwarded-Proto http
 	redir @plain https://greencrest.com.br{uri} permanent
 	encode zstd gzip
+	# Set as the answer leaves, after it is compressed (encode skips no-transform).
+	# Without it Cloudflare rewrites the e-mail address and the page breaks.
+	@page path / /en
+	header @page {
+		Cache-Control "no-cache, no-transform"
+		defer
+	}
 	reverse_proxy 127.0.0.1:50320 {
 		header_up X-Forwarded-For {client_ip}
 		lb_try_duration 5s
