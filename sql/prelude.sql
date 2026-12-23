@@ -282,6 +282,9 @@ CREATE VIEW sinapi AS SELECT * FROM 's3://vent-data/serve/sinapi.parquet';
 -- Where every table here comes from: its source, licence and refresh.
 CREATE VIEW sources AS SELECT * FROM 's3://vent-data/serve/sources.parquet';
 
+-- Tenders and lots each company bid for and won in São Paulo state's cities by year; sorted by bidder_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_bidders AS SELECT * FROM 's3://vent-data/serve/sp_bidders.parquet';
+
 -- What São Paulo state's cities (but the capital) take in by month; tax or transfer and fund since 2008. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
 CREATE VIEW sp_city_income AS SELECT * FROM 's3://vent-data/serve/sp_city_income/';
 
@@ -291,8 +294,14 @@ CREATE VIEW sp_city_spending AS SELECT * FROM 's3://vent-data/serve/sp_city_spen
 -- What each city body in São Paulo state (but the capital) committed to and paid each supplier by year since 2008; payroll left out. Sorted by supplier_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
 CREATE VIEW sp_city_suppliers AS SELECT * FROM 's3://vent-data/serve/sp_city_suppliers.parquet';
 
+-- Contracts and purchase orders of São Paulo state's cities (but the capital) 2018 to 2025: supplier; value; term. A few values have zeros too many: read medians. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_contracts AS SELECT * FROM 's3://vent-data/serve/sp_contracts/';
+
 -- Property transfers in São Paulo city since 2006 from the ITBI tax: address; declared price; areas; use; year built; financing. The city alone; the rest of the state has no such file. Source: Prefeitura de São Paulo. Licence: municipal open data published by Lei 18.161/2024 (attribution).
 CREATE VIEW sp_itbi AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
+
+-- Every offer in the tenders of São Paulo state's cities (but the capital) 2018 to 2025: lot; bidder; price; who won. price_of says whether offer_brl is for one unit or the lot. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
+CREATE VIEW sp_tender_offers AS SELECT * FROM 's3://vent-data/serve/sp_tender_offers/';
 
 -- Tesouro Direto prices and rates. Source: Tesouro Nacional. Licence: Brazilian federal open data (attribution).
 CREATE VIEW tesouro AS SELECT * FROM 's3://vent-data/serve/tesouro.parquet';
