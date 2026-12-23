@@ -63,6 +63,12 @@ CREATE VIEW br_import_tariffs AS SELECT * FROM 's3://vent-data/serve/br_import_t
 -- Lists that change Brazil's import tariff for a time; a quota or one kind of good. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
 CREATE VIEW br_tariff_exceptions AS SELECT * FROM 's3://vent-data/serve/br_tariff_exceptions.parquet';
 
+-- Brazil's exports and imports of soy; soy meal and oil; corn; wheat; rice and beans by month; country and state since 1997. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
+CREATE VIEW brazil_grain_trade AS SELECT * FROM 's3://vent-data/serve/brazil_grain_trade.parquet';
+
+-- What Brazilian soy costs at the farm; in transport and landed in Shanghai and Hamburg; by route and quarter since 2006. Source: USDA AMS. Licence: US government work (public domain).
+CREATE VIEW brazil_soy_costs AS SELECT * FROM 's3://vent-data/serve/brazil_soy_costs.parquet';
+
 -- Brazilian state capitals. Source: BrasilAPI (unofficial proxy). Licence: unclear (proxy).
 CREATE VIEW capitals AS SELECT * FROM 's3://vent-data/serve/capitals.parquet';
 
@@ -132,11 +138,17 @@ CREATE VIEW conab_crop_surveys AS SELECT * FROM 's3://vent-data/serve/conab_crop
 -- Area and output of each grain by Brazilian state and harvest since 1976/77 and coffee since 2001; latest years are forecasts. Cotton is listed three ways (seed cotton; lint; seed): do not add them. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
 CREATE VIEW conab_crops AS SELECT * FROM 's3://vent-data/serve/conab_crops.parquet';
 
+-- What a truck costs between Brazilian cities; by month since 2014; in R$ a tonne. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
+CREATE VIEW conab_freight AS SELECT * FROM 's3://vent-data/serve/conab_freight.parquet';
+
 -- Prices of farm products and inputs by Brazilian state and month in R$/kg. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
 CREATE VIEW conab_prices_monthly AS SELECT * FROM 's3://vent-data/serve/conab_prices_monthly.parquet';
 
 -- Prices of farm products and inputs by Brazilian city and week in R$/kg: received or paid by the farmer; wholesale; retail. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
 CREATE VIEW conab_prices_weekly AS SELECT * FROM 's3://vent-data/serve/conab_prices_weekly.parquet';
+
+-- Grain the Brazilian government itself holds; by city and month in tonnes. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
+CREATE VIEW conab_stocks AS SELECT * FROM 's3://vent-data/serve/conab_stocks.parquet';
 
 -- Sugarcane; sugar and ethanol by Brazilian state and crop year since 2005/06. Source: Conab. Licence: reproduction without profit; credit Conab; figures unchanged.
 CREATE VIEW conab_sugarcane AS SELECT * FROM 's3://vent-data/serve/conab_sugarcane.parquet';
@@ -428,6 +440,18 @@ CREATE VIEW us_federal_budget AS SELECT * FROM 's3://vent-data/serve/us_federal_
 
 -- US federal debt to the cent each business day since 1993. Source: US Treasury Fiscal Data. Licence: US government work (public domain).
 CREATE VIEW us_federal_debt AS SELECT * FROM 's3://vent-data/serve/us_federal_debt.parquet';
+
+-- Every lot of US grain inspected for export since 1983: grain; tonnes; destination; port and carrier. Source: USDA FGIS. Licence: US government work (public domain).
+CREATE VIEW us_grain_cargoes AS SELECT * FROM 's3://vent-data/serve/us_grain_cargoes.parquet';
+
+-- Cash prices and basis of soybeans; corn and wheat at US markets by week since 2000; only those USDA collects itself. Source: USDA AMS Market News. Licence: US government work (public domain).
+CREATE VIEW us_grain_prices AS SELECT * FROM 's3://vent-data/serve/us_grain_prices.parquet';
+
+-- US soybeans; corn and wheat sold to each country week by week since 1999: shipped; and sold but not shipped. A week of season_turn has two rows: do not add their balances. Source: USDA FAS Export Sales. Licence: US government work (public domain).
+CREATE VIEW us_grain_sales AS SELECT * FROM 's3://vent-data/serve/us_grain_sales.parquet';
+
+-- Ships loading and due at US and Vancouver grain ports by week since 1995. Source: USDA AMS. Licence: US government work (public domain).
+CREATE VIEW us_grain_vessels AS SELECT * FROM 's3://vent-data/serve/us_grain_vessels.parquet';
 
 -- US home price indices by state; metro area and region since 1975. Source: FHFA. Licence: US government work (public domain).
 CREATE VIEW us_home_prices AS SELECT * FROM 's3://vent-data/serve/us_home_prices.parquet';
