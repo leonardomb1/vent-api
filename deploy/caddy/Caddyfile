@@ -54,7 +54,7 @@ http://greencrest.com.br:50205 {
 	encode zstd gzip
 	# Set as the answer leaves, after it is compressed (encode skips no-transform).
 	# Without it Cloudflare rewrites the e-mail address and the page breaks.
-	@page path / /en
+	@page path / /en /fontes /en/sources
 	header @page {
 		Cache-Control "no-cache, no-transform"
 		defer
