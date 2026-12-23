@@ -180,6 +180,12 @@ CREATE VIEW fao_production AS SELECT * FROM 's3://vent-data/serve/fao_production
 -- What each Brazilian city grows and raises: crops; herds and animal products by year since 1974 (PAM and PPM). Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
 CREATE VIEW farm_city AS SELECT * FROM 's3://vent-data/serve/farm_city/';
 
+-- Companies in Brazil with federal debts: totals by kind and status; one row a company; key cnpj_root. Source: PGFN. Licence: Brazilian federal open data (attribution).
+CREATE VIEW federal_debtors AS SELECT * FROM 's3://vent-data/serve/federal_debtors.parquet';
+
+-- What companies in Brazil owe the federal government and the FGTS: each debt sent for collection; with its amount; kind and status. Filter by cnpj_root (text; 8 characters) to be fast. Source: PGFN. Licence: Brazilian federal open data (attribution).
+CREATE VIEW federal_debts AS SELECT * FROM 's3://vent-data/serve/federal_debts.parquet';
+
 -- Active fire detections (Brazil). Source: INPE. Licence: Brazilian federal open data (attribution).
 CREATE VIEW fires AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
 
