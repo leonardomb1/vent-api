@@ -75,8 +75,29 @@ CREATE VIEW cftc_positions AS SELECT * FROM 's3://vent-data/serve/cftc_positions
 -- Yearly accounts of Brazil's cities and states: every line of revenue and spending since 2014 (DCA). Source: Tesouro Nacional SICONFI. Licence: Brazilian federal open data (attribution).
 CREATE VIEW city_accounts AS SELECT * FROM 's3://vent-data/serve/city_accounts/';
 
+-- Class of land use of each business activity (CNAE) in a city's zoning law; Indaiatuba for now: which zones allow it is in city_zone_rules. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_activity_use AS SELECT * FROM 's3://vent-data/serve/city_activity_use.parquet';
+
+-- What a city charges a business to open and run: licence; signs; street trade in reais; Indaiatuba 2026. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_fees AS SELECT * FROM 's3://vent-data/serve/city_fees.parquet';
+
 -- Finances of Brazil's cities and states: revenue; own taxes; spending by purpose; payroll; investment; loans and cash by year since 2014. Source: Tesouro Nacional SICONFI. Licence: Brazilian federal open data (attribution).
 CREATE VIEW city_finances AS SELECT * FROM 's3://vent-data/serve/city_finances.parquet';
+
+-- Service tax (ISS) rate of each business activity by service item; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_service_tax AS SELECT * FROM 's3://vent-data/serve/city_service_tax.parquet';
+
+-- Tax breaks a city offers businesses and their conditions; Indaiatuba (PROINDE). Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_tax_breaks AS SELECT * FROM 's3://vent-data/serve/city_tax_breaks.parquet';
+
+-- Borders of a city's zones as line segments in degrees; to find the zone of a point count the crossings; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_zone_edges AS SELECT * FROM 's3://vent-data/serve/city_zone_edges.parquet';
+
+-- Axes whose fronting lots may build more (ZEU) as line segments; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_zone_roads AS SELECT * FROM 's3://vent-data/serve/city_zone_roads.parquet';
+
+-- What each zone of a city allows and its building limits; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
+CREATE VIEW city_zone_rules AS SELECT * FROM 's3://vent-data/serve/city_zone_rules.parquet';
 
 -- Rain; snow; highest and lowest temperature by station and day since 2020; mostly the US; Canada; Australia and Europe; 7 stations in Brazil and no rain there. Filter on year and station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
 CREATE VIEW climate_days AS SELECT * FROM 's3://vent-data/serve/climate_days/';
