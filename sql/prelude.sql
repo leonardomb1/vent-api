@@ -19,7 +19,7 @@ CREATE VIEW anp_biofuels AS SELECT * FROM 's3://vent-data/serve/anp_biofuels.par
 CREATE VIEW anp_fuel_prices AS SELECT * FROM 's3://vent-data/serve/anp_fuel_prices.parquet';
 
 -- Fuels sold in Brazil by state and month since 1990 in m³. Source: ANP. Licence: Brazilian federal open data (attribution).
-CREATE VIEW anp_fuel_sales AS SELECT * FROM 's3://vent-data/serve/anp_fuel_sales.parquet';
+CREATE MATERIALIZED VIEW anp_fuel_sales REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/anp_fuel_sales.parquet';
 
 -- Oil; gas and gas liquids produced by state; on land and at sea; by month since 1997; gas flared; used and made available. Source: ANP. Licence: Brazilian federal open data (attribution).
 CREATE VIEW anp_production AS SELECT * FROM 's3://vent-data/serve/anp_production.parquet';
@@ -37,31 +37,31 @@ CREATE VIEW anp_trade AS SELECT * FROM 's3://vent-data/serve/anp_trade.parquet';
 CREATE VIEW anp_wells AS SELECT * FROM 's3://vent-data/serve/anp_wells.parquet';
 
 -- Dengue; chikungunya and Zika: probable cases and deaths by month and city; dengue since 2000. Source: DATASUS SINAN. Licence: Brazilian federal open data (attribution).
-CREATE VIEW arbovirus_city AS SELECT * FROM 's3://vent-data/serve/arbovirus_city/';
+CREATE MATERIALIZED VIEW arbovirus_city REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/arbovirus_city/';
 
 -- Property-market series by state (uf; BR for the country): new loans; rates; loan-to-value; arrears; stock; homes financed. Source: Banco Central Mercado Imobiliário. Licence: Brazilian federal open data (attribution).
 CREATE VIEW bcb_real_estate AS SELECT * FROM 's3://vent-data/serve/bcb_real_estate.parquet';
 
 -- Catalogue of the SGS series kept. Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
-CREATE VIEW bcb_series AS SELECT * FROM 's3://vent-data/serve/bcb_series.parquet';
+CREATE MATERIALIZED VIEW bcb_series REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/bcb_series.parquet';
 
 -- Banco Central SGS time series (Selic; IPCA; FX; credit). Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
-CREATE VIEW bcb_sgs AS SELECT * FROM 's3://vent-data/serve/bcb_sgs.parquet';
+CREATE MATERIALIZED VIEW bcb_sgs REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/bcb_sgs.parquet';
 
 -- Births in Brazil by year and city: cesareans; young and older mothers; premature; low weight; prenatal visits; since 1996. Source: DATASUS SINASC. Licence: Brazilian federal open data (attribution).
-CREATE VIEW births_city AS SELECT * FROM 's3://vent-data/serve/births_city/';
+CREATE MATERIALIZED VIEW births_city REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/births_city/';
 
 -- Births in Brazil by month and state with the same counts as births_city since 1996. Source: DATASUS SINASC. Licence: Brazilian federal open data (attribution).
-CREATE VIEW births_state AS SELECT * FROM 's3://vent-data/serve/births_state/';
+CREATE MATERIALIZED VIEW births_state REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/births_state/';
 
 -- Import tariff of every product (NCM) in Brazil: Mercosur's common rate; the one applied and the one in force now. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
-CREATE VIEW br_import_tariffs AS SELECT * FROM 's3://vent-data/serve/br_import_tariffs.parquet';
+CREATE MATERIALIZED VIEW br_import_tariffs REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/br_import_tariffs.parquet';
 
 -- Lists that change Brazil's import tariff for a time; a quota or one kind of good. Source: Gecex (MDIC). Licence: Brazilian federal open data (attribution).
 CREATE VIEW br_tariff_exceptions AS SELECT * FROM 's3://vent-data/serve/br_tariff_exceptions.parquet';
 
 -- Brazil's exports and imports of soy; soy meal and oil; corn; wheat; rice and beans by month; country and state since 1997. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW brazil_grain_trade AS SELECT * FROM 's3://vent-data/serve/brazil_grain_trade.parquet';
+CREATE MATERIALIZED VIEW brazil_grain_trade REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/brazil_grain_trade.parquet';
 
 -- What Brazilian soy costs at the farm; in transport and landed in Shanghai and Hamburg; by route and quarter since 2006. Source: USDA AMS. Licence: US government work (public domain).
 CREATE VIEW brazil_soy_costs AS SELECT * FROM 's3://vent-data/serve/brazil_soy_costs.parquet';
@@ -70,16 +70,16 @@ CREATE VIEW brazil_soy_costs AS SELECT * FROM 's3://vent-data/serve/brazil_soy_c
 CREATE VIEW capitals AS SELECT * FROM 's3://vent-data/serve/capitals.parquet';
 
 -- 2022 Census homes of each municipality by tenure (owned; rented; lent; vacant; seasonal) and type. Source: IBGE Censo 2022. Licence: Brazilian federal open data (attribution).
-CREATE VIEW census_housing AS SELECT * FROM 's3://vent-data/serve/census_housing.parquet';
+CREATE MATERIALIZED VIEW census_housing REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/census_housing.parquet';
 
 -- Weekly long and short positions of producers; swap dealers; funds and others in US commodity futures since 2006. Source: CFTC Commitments of Traders. Licence: US government work (public domain).
 CREATE VIEW cftc_positions AS SELECT * FROM 's3://vent-data/serve/cftc_positions.parquet';
 
 -- Yearly accounts of Brazil's cities and states: every line of revenue and spending since 2014 (DCA). Source: Tesouro Nacional SICONFI. Licence: Brazilian federal open data (attribution).
-CREATE VIEW city_accounts AS SELECT * FROM 's3://vent-data/serve/city_accounts/';
+CREATE MATERIALIZED VIEW city_accounts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/city_accounts/';
 
 -- Class of land use of each business activity (CNAE) in a city's zoning law; Indaiatuba for now: which zones allow it is in city_zone_rules. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
-CREATE VIEW city_activity_use AS SELECT * FROM 's3://vent-data/serve/city_activity_use.parquet';
+CREATE MATERIALIZED VIEW city_activity_use REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/city_activity_use.parquet';
 
 -- What a city charges a business to open and run: licence; signs; street trade in reais; Indaiatuba 2026. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
 CREATE VIEW city_fees AS SELECT * FROM 's3://vent-data/serve/city_fees.parquet';
@@ -94,52 +94,52 @@ CREATE VIEW city_service_tax AS SELECT * FROM 's3://vent-data/serve/city_service
 CREATE VIEW city_tax_breaks AS SELECT * FROM 's3://vent-data/serve/city_tax_breaks.parquet';
 
 -- Borders of a city's zones as line segments in degrees; to find the zone of a point count the crossings; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
-CREATE VIEW city_zone_edges AS SELECT * FROM 's3://vent-data/serve/city_zone_edges.parquet';
+CREATE MATERIALIZED VIEW city_zone_edges REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/city_zone_edges.parquet';
 
 -- Axes whose fronting lots may build more (ZEU) as line segments; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
-CREATE VIEW city_zone_roads AS SELECT * FROM 's3://vent-data/serve/city_zone_roads.parquet';
+CREATE MATERIALIZED VIEW city_zone_roads REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/city_zone_roads.parquet';
 
 -- What each zone of a city allows and its building limits; Indaiatuba for now. Source: City of Indaiatuba. Licence: Brazilian public law (Lei 9.610/1998 art. 8: laws and decrees have no copyright); the map is the city's (credit it).
-CREATE VIEW city_zone_rules AS SELECT * FROM 's3://vent-data/serve/city_zone_rules.parquet';
+CREATE MATERIALIZED VIEW city_zone_rules REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/city_zone_rules.parquet';
 
 -- Rain; snow; highest and lowest temperature by station and day since 2020; mostly the US; Canada; Australia and Europe; 7 stations in Brazil and no rain there. Filter on year and station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
-CREATE VIEW climate_days AS SELECT * FROM 's3://vent-data/serve/climate_days/';
+CREATE MATERIALIZED VIEW climate_days REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/climate_days/';
 
 -- Where NOAA's daily climate stations are. Join climate_days on station_id. Source: NOAA NCEI (GHCN-Daily). Licence: US government work (public domain).
 CREATE VIEW climate_stations AS SELECT * FROM 's3://vent-data/serve/climate_stations.parquet';
 
 -- Active; opened and closed businesses by city; CNAE activity and kind (company or sole trader). Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_activity AS SELECT * FROM 's3://vent-data/serve/cnpj_activity.parquet';
+CREATE MATERIALIZED VIEW cnpj_activity REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_activity.parquet';
 
 -- Every company in Brazil (CNPJ registry): name; legal nature; capital; size; Simples and MEI tax regime. Key cnpj_root; text. is_person marks sole traders. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_companies AS SELECT * FROM 's3://vent-data/serve/cnpj_companies.parquet';
+CREATE MATERIALIZED VIEW cnpj_companies REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_companies.parquet';
 
 -- cnpj_companies sorted by person (0 company; 1 sole trader) then name: filter with person = 0 AND name >= 'X' AND name < 'X~' (upper case; no accents) to find one fast. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_companies_by_name AS SELECT * FROM 's3://vent-data/serve/cnpj_companies_by_name.parquet';
+CREATE MATERIALIZED VIEW cnpj_companies_by_name REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_companies_by_name.parquet';
 
 -- Every company establishment in Brazil: company; status; opening day; CNAE activity; city; address; phone and e-mail. Sorted by cnpj: filter on cnpj or cnpj_root; a scan reads GBs. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_establishments AS SELECT * FROM 's3://vent-data/serve/cnpj_establishments.parquet';
+CREATE MATERIALIZED VIEW cnpj_establishments REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_establishments.parquet';
 
 -- Partners; directors and administrators of every company in Brazil: name; role; since when; age band. Sorted by cnpj_root: filter on it. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_partners AS SELECT * FROM 's3://vent-data/serve/cnpj_partners.parquet';
+CREATE MATERIALIZED VIEW cnpj_partners REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_partners.parquet';
 
 -- cnpj_partners sorted by partner: filter on partner (upper case; no accents) or partner_root to find what someone has a part in. Source: Receita Federal. Licence: Brazilian federal open data (attribution).
-CREATE VIEW cnpj_partners_by_name AS SELECT * FROM 's3://vent-data/serve/cnpj_partners_by_name.parquet';
+CREATE MATERIALIZED VIEW cnpj_partners_by_name REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cnpj_partners_by_name.parquet';
 
 -- Monthly average price of 70 commodities since 1960: oil; gas; coal; metals; grains; coffee; sugar; meat; timber; fertilizers. In dollars of the time. Source: World Bank (Pink Sheet). Licence: CC BY 4.0.
-CREATE VIEW commodity_prices AS SELECT * FROM 's3://vent-data/serve/commodity_prices.parquet';
+CREATE MATERIALIZED VIEW commodity_prices REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/commodity_prices.parquet';
 
 -- CVM fund class providers: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_fund_class_providers AS SELECT * FROM 's3://vent-data/serve/cvm_fund_class_providers.parquet';
 
 -- CVM fund classes: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
-CREATE VIEW cvm_fund_classes AS SELECT * FROM 's3://vent-data/serve/cvm_fund_classes.parquet';
+CREATE MATERIALIZED VIEW cvm_fund_classes REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cvm_fund_classes.parquet';
 
 -- CVM fund managers: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_fund_managers AS SELECT * FROM 's3://vent-data/serve/cvm_fund_managers.parquet';
 
 -- Investment fund daily quotas and AUM. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
-CREATE VIEW cvm_fund_quotes AS SELECT * FROM 's3://vent-data/serve/cvm_fund_quotes.parquet';
+CREATE MATERIALIZED VIEW cvm_fund_quotes REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cvm_fund_quotes.parquet';
 
 -- CVM fund subclasses: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_fund_subclasses AS SELECT * FROM 's3://vent-data/serve/cvm_fund_subclasses.parquet';
@@ -148,37 +148,37 @@ CREATE VIEW cvm_fund_subclasses AS SELECT * FROM 's3://vent-data/serve/cvm_fund_
 CREATE VIEW cvm_funds AS SELECT * FROM 's3://vent-data/serve/cvm_funds.parquet';
 
 -- Listed company financial statements (DFP/ITR). Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
-CREATE VIEW cvm_statements AS SELECT * FROM 's3://vent-data/serve/cvm_statements.parquet';
+CREATE MATERIALIZED VIEW cvm_statements REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/cvm_statements.parquet';
 
 -- Deaths in Brazil by month; state; cause; sex and age group since 1996. Source: DATASUS SIM. Licence: Brazilian federal open data (attribution).
-CREATE VIEW deaths_state AS SELECT * FROM 's3://vent-data/serve/deaths_state/';
+CREATE MATERIALIZED VIEW deaths_state REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/deaths_state/';
 
 -- Galaxies; nebulae and star clusters of the NGC; IC and Messier catalogues. Source: OpenNGC (Mattia Verga). Licence: CC BY-SA 4.0 (share alike).
 CREATE VIEW deep_sky AS SELECT * FROM 's3://vent-data/serve/deep_sky.parquet';
 
 -- ICD-10 codes of diseases and causes of death with their names in Portuguese. Source: DATASUS. Licence: Brazilian federal open data (attribution).
-CREATE VIEW disease_codes AS SELECT * FROM 's3://vent-data/serve/disease_codes.parquet';
+CREATE MATERIALIZED VIEW disease_codes REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/disease_codes.parquet';
 
 -- Euro reference rates of some 40 currencies each business day since 1999. Source: European Central Bank. Licence: free with the ECB credited.
-CREATE VIEW ecb_fx AS SELECT * FROM 's3://vent-data/serve/ecb_fx.parquet';
+CREATE MATERIALIZED VIEW ecb_fx REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/ecb_fx.parquet';
 
 -- Eclipses of the Sun and Moon from 1901 to 2100 with kind; time (UTC) and place. Source: NASA GSFC (Fred Espenak). Licence: free to reproduce with credit.
 CREATE VIEW eclipses AS SELECT * FROM 's3://vent-data/serve/eclipses.parquet';
 
 -- Values of EIA's energy series: petroleum; gas; US electricity (plants by year); the monthly price outlook with forecasts; energy by country. 32 million rows sorted by series_id: filter on it. Source: EIA bulk files. Licence: US government work (public domain).
-CREATE VIEW eia_data AS SELECT * FROM 's3://vent-data/serve/eia_data.parquet';
+CREATE MATERIALIZED VIEW eia_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eia_data.parquet';
 
 -- What each EIA energy series measures: name; unit; frequency; place. Join eia_data on series_id. Source: EIA bulk files. Licence: US government work (public domain).
-CREATE VIEW eia_series AS SELECT * FROM 's3://vent-data/serve/eia_series.parquet';
+CREATE MATERIALIZED VIEW eia_series REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eia_series.parquet';
 
 -- Electricity by country and source by month: energy; share; emissions. Rows with aggregate = true sum others. Source: Ember. Licence: CC BY 4.0.
 CREATE VIEW ember_electricity AS SELECT * FROM 's3://vent-data/serve/ember_electricity.parquet';
 
 -- Home loans; all loans and savings held by each bank's branches in each municipality by month since 2010; in reais; a loan counts where its branch is. Source: Banco Central ESTBAN. Licence: Brazilian federal open data (attribution).
-CREATE VIEW estban_real_estate AS SELECT * FROM 's3://vent-data/serve/estban_real_estate.parquet';
+CREATE MATERIALIZED VIEW estban_real_estate REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/estban_real_estate.parquet';
 
 -- Each EU country's trade with countries outside the EU since 2018 by month and product (6 digits): euros and kg. Sorted by country: filter on year and country. Source: Eurostat (Comext). Licence: reuse with the source credited.
-CREATE VIEW eu_trade AS SELECT * FROM 's3://vent-data/serve/eu_trade/';
+CREATE MATERIALIZED VIEW eu_trade REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eu_trade/';
 
 -- Each EU country's trade with each country outside the EU by month since 2018; Eurostat's totals. Source: Eurostat (Comext). Licence: reuse with the source credited.
 CREATE VIEW eu_trade_countries AS SELECT * FROM 's3://vent-data/serve/eu_trade_countries.parquet';
@@ -187,13 +187,13 @@ CREATE VIEW eu_trade_countries AS SELECT * FROM 's3://vent-data/serve/eu_trade_c
 CREATE VIEW farm_city AS SELECT * FROM 's3://vent-data/serve/farm_city/';
 
 -- Companies in Brazil with federal debts: totals by kind and status; one row a company; key cnpj_root. Source: PGFN. Licence: Brazilian federal open data (attribution).
-CREATE VIEW federal_debtors AS SELECT * FROM 's3://vent-data/serve/federal_debtors.parquet';
+CREATE MATERIALIZED VIEW federal_debtors REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/federal_debtors.parquet';
 
 -- What companies in Brazil owe the federal government and the FGTS: each debt sent for collection; with its amount; kind and status. Filter by cnpj_root (text; 8 characters) to be fast. Source: PGFN. Licence: Brazilian federal open data (attribution).
-CREATE VIEW federal_debts AS SELECT * FROM 's3://vent-data/serve/federal_debts.parquet';
+CREATE MATERIALIZED VIEW federal_debts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/federal_debts.parquet';
 
 -- Active fire detections (Brazil). Source: INPE. Licence: Brazilian federal open data (attribution).
-CREATE VIEW fires AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
+CREATE MATERIALIZED VIEW fires REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/fires.parquet';
 
 -- Focus market expectations. Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW focus AS SELECT * FROM 's3://vent-data/serve/focus.parquet';
@@ -220,28 +220,28 @@ CREATE VIEW jobs_city AS SELECT * FROM 's3://vent-data/serve/jobs_city.parquet';
 CREATE VIEW jobs_occupation AS SELECT * FROM 's3://vent-data/serve/jobs_occupation.parquet';
 
 -- Formal jobs in Brazil on 31 December by year; city and activity (CNAE) since 2006 (RAIS). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
-CREATE VIEW jobs_stock AS SELECT * FROM 's3://vent-data/serve/jobs_stock/';
+CREATE MATERIALIZED VIEW jobs_stock REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/jobs_stock/';
 
 -- Formal jobs in Brazil on 31 December by year; city and section of the economy since 2006 (RAIS). Source: MTE/PDET. Licence: Brazilian federal open data (attribution).
-CREATE VIEW jobs_stock_city AS SELECT * FROM 's3://vent-data/serve/jobs_stock_city.parquet';
+CREATE MATERIALIZED VIEW jobs_stock_city REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/jobs_stock_city.parquet';
 
 -- Magnetic storm index Kp and ap each three hours since 1932 with NOAA's G class. Source: GFZ Helmholtz Centre for Geosciences. Licence: CC BY 4.0.
 CREATE VIEW kp_index AS SELECT * FROM 's3://vent-data/serve/kp_index.parquet';
 
 -- Minha Casa Minha Vida homes financed with FGTS by municipality and year since 2005. Source: Ministério das Cidades. Licence: Brazilian federal open data (attribution).
-CREATE VIEW mcmv_financing AS SELECT * FROM 's3://vent-data/serve/mcmv_financing.parquet';
+CREATE MATERIALIZED VIEW mcmv_financing REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/mcmv_financing.parquet';
 
 -- Minha Casa Minha Vida subsidised developments: address; builder; homes; value; status. Source: Ministério das Cidades. Licence: Brazilian federal open data (attribution).
-CREATE VIEW mcmv_projects AS SELECT * FROM 's3://vent-data/serve/mcmv_projects.parquet';
+CREATE MATERIALIZED VIEW mcmv_projects REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/mcmv_projects.parquet';
 
 -- Ceiling prices of medicines in Brazil by ICMS rate (CMED): factory pf_* and consumer pmc_*. Source: Anvisa. Licence: Brazilian federal open data (attribution).
 CREATE VIEW medicine_prices AS SELECT * FROM 's3://vent-data/serve/medicine_prices.parquet';
 
 -- GDP; its parts and population of each Brazilian municipality by year since 2002. Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
-CREATE VIEW municipal_economy AS SELECT * FROM 's3://vent-data/serve/municipal_economy.parquet';
+CREATE MATERIALIZED VIEW municipal_economy REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/municipal_economy.parquet';
 
 -- Brazilian municipalities with state and IBGE regions; join key municipality_id. Source: IBGE localidades API. Licence: Brazilian federal open data (attribution).
-CREATE VIEW municipalities AS SELECT * FROM 's3://vent-data/serve/municipalities.parquet';
+CREATE MATERIALIZED VIEW municipalities REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/municipalities.parquet';
 
 -- ONS energy balance. Source: ONS. Licence: CC BY 4.0.
 CREATE VIEW ons_balance AS SELECT * FROM 's3://vent-data/serve/ons_balance.parquet';
@@ -253,13 +253,13 @@ CREATE VIEW ons_foreign_exchange AS SELECT * FROM 's3://vent-data/serve/ons_fore
 CREATE VIEW ons_generators AS SELECT * FROM 's3://vent-data/serve/ons_generators.parquet';
 
 -- ONS electricity load. Source: ONS. Licence: CC BY 4.0.
-CREATE VIEW ons_load AS SELECT * FROM 's3://vent-data/serve/ons_load.parquet';
+CREATE MATERIALIZED VIEW ons_load REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/ons_load.parquet';
 
 -- Output of each power plant in Brazil's grid by day since 2000: energy; peak; hours measured. Source: ONS. Licence: CC BY (attribution).
-CREATE VIEW ons_plant_days AS SELECT * FROM 's3://vent-data/serve/ons_plant_days.parquet';
+CREATE MATERIALIZED VIEW ons_plant_days REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/ons_plant_days.parquet';
 
 -- Output of each power plant in Brazil's grid hour by hour since 2000 (Brasília time). 88 million rows sorted by plant_id: filter on year and plant_id. forecast = ONS's estimate for groups of small plants. Source: ONS. Licence: CC BY (attribution).
-CREATE VIEW ons_plant_hours AS SELECT * FROM 's3://vent-data/serve/ons_plant_hours/';
+CREATE MATERIALIZED VIEW ons_plant_hours REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/ons_plant_hours/';
 
 -- Marginal cost of power (CMO) by region each half hour since 2020 in R$/MWh; not the market price (PLD). Source: ONS. Licence: CC BY (attribution).
 CREATE VIEW ons_power_cost AS SELECT * FROM 's3://vent-data/serve/ons_power_cost.parquet';
@@ -271,13 +271,13 @@ CREATE VIEW ons_reservoirs AS SELECT * FROM 's3://vent-data/serve/ons_reservoirs
 CREATE VIEW open_tenders AS SELECT * FROM 's3://vent-data/serve/open_tenders.parquet';
 
 -- People of each Brazilian city by year; sex and age group since 2000 (health ministry estimates). Source: DATASUS. Licence: Brazilian federal open data (attribution).
-CREATE VIEW population_ages AS SELECT * FROM 's3://vent-data/serve/population_ages.parquet';
+CREATE MATERIALIZED VIEW population_ages REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/population_ages.parquet';
 
 -- Official daily FX rates (PTAX). Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW ptax AS SELECT * FROM 's3://vent-data/serve/ptax.parquet';
 
 -- Government contracts and purchase commitments in Brazil: buyer; supplier; subject; value; term. Values as typed by each body. Source: PNCP. Licence: Brazilian federal open data (attribution).
-CREATE VIEW public_contracts AS SELECT * FROM 's3://vent-data/serve/public_contracts.parquet';
+CREATE MATERIALIZED VIEW public_contracts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/public_contracts.parquet';
 
 -- Earthquakes worldwide. Source: USGS. Licence: US public domain.
 CREATE VIEW quakes AS SELECT * FROM 's3://vent-data/serve/quakes.parquet';
@@ -292,7 +292,7 @@ CREATE VIEW rents AS SELECT * FROM 's3://vent-data/serve/rents.parquet';
 CREATE VIEW road_accidents AS SELECT * FROM 's3://vent-data/serve/road_accidents.parquet';
 
 -- Companies and people barred from government contracts or fined for corruption (CEIS and CNEP). Source: CGU Portal da Transparência. Licence: Brazilian federal open data (attribution).
-CREATE VIEW sanctions AS SELECT * FROM 's3://vent-data/serve/sanctions.parquet';
+CREATE MATERIALIZED VIEW sanctions REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sanctions.parquet';
 
 -- Construction cost per square metre by state since 1986 in reais; materials and labour. Source: IBGE SINAPI. Licence: Brazilian federal open data (attribution).
 CREATE VIEW sinapi AS SELECT * FROM 's3://vent-data/serve/sinapi.parquet';
@@ -307,22 +307,22 @@ CREATE VIEW sources AS SELECT * FROM 's3://vent-data/serve/sources.parquet';
 CREATE VIEW sp_bidders AS SELECT * FROM 's3://vent-data/serve/sp_bidders.parquet';
 
 -- What São Paulo state's cities (but the capital) take in by month; tax or transfer and fund since 2008. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
-CREATE VIEW sp_city_income AS SELECT * FROM 's3://vent-data/serve/sp_city_income/';
+CREATE MATERIALIZED VIEW sp_city_income REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_city_income/';
 
 -- Every line of what São Paulo state's cities (but the capital) spend since 2008: supplier; purpose; how bought; description. Hundreds of millions of rows sorted by municipality_id: filter on year; municipality_id and stage; never add stages up. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
-CREATE VIEW sp_city_spending AS SELECT * FROM 's3://vent-data/serve/sp_city_spending/';
+CREATE MATERIALIZED VIEW sp_city_spending REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_city_spending/';
 
 -- What each city body in São Paulo state (but the capital) committed to and paid each supplier by year since 2008; payroll left out. Sorted by supplier_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
-CREATE VIEW sp_city_suppliers AS SELECT * FROM 's3://vent-data/serve/sp_city_suppliers.parquet';
+CREATE MATERIALIZED VIEW sp_city_suppliers REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_city_suppliers.parquet';
 
 -- Contracts and purchase orders of São Paulo state's cities (but the capital) 2018 to 2025: supplier; value; term. A few values have zeros too many: read medians. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
-CREATE VIEW sp_contracts AS SELECT * FROM 's3://vent-data/serve/sp_contracts/';
+CREATE MATERIALIZED VIEW sp_contracts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_contracts/';
 
 -- Property transfers in São Paulo city since 2006 from the ITBI tax: address; declared price; areas; use; year built; financing. The city alone; the rest of the state has no such file. Source: Prefeitura de São Paulo. Licence: municipal open data published by Lei 18.161/2024 (attribution).
-CREATE VIEW sp_itbi AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
+CREATE MATERIALIZED VIEW sp_itbi REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_itbi.parquet';
 
 -- Every offer in the tenders of São Paulo state's cities (but the capital) 2018 to 2025: lot; bidder; price; who won. price_of says whether offer_brl is for one unit or the lot. Filter on year and municipality_id. Source: São Paulo state audit court (TCE-SP). Licence: open data; no licence named (credit TCE-SP).
-CREATE VIEW sp_tender_offers AS SELECT * FROM 's3://vent-data/serve/sp_tender_offers/';
+CREATE MATERIALIZED VIEW sp_tender_offers REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/sp_tender_offers/';
 
 -- Every rocket launch since 1942: day; rocket; mission; agency; site and outcome. For launches to orbit and beyond take kind IN ('orbital'; 'deep space'). Source: GCAT (Jonathan McDowell). Licence: CC BY 4.0.
 CREATE VIEW space_launches AS SELECT * FROM 's3://vent-data/serve/space_launches.parquet';
@@ -346,28 +346,28 @@ CREATE VIEW stars AS SELECT * FROM 's3://vent-data/serve/stars.parquet';
 CREATE VIEW tesouro AS SELECT * FROM 's3://vent-data/serve/tesouro.parquet';
 
 -- Brazil's exports and imports since 1997 by month; city of the exporting or importing company; product group (SH4) and country: kg and FOB dollars. Sorted by municipality_id: filter on year and municipality_id. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_cities AS SELECT * FROM 's3://vent-data/serve/trade_cities/';
+CREATE MATERIALIZED VIEW trade_cities REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_cities/';
 
 -- Country codes and names used in the trade tables. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_country_names AS SELECT * FROM 's3://vent-data/serve/trade_country_names.parquet';
+CREATE MATERIALIZED VIEW trade_country_names REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_country_names.parquet';
 
 -- Brazil's exports and imports since 1997 by month; product (NCM); country and state: kg; quantity; FOB dollars. Tens of millions of rows sorted by ncm: filter on year and ncm; trade_products and trade_states are smaller. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_monthly AS SELECT * FROM 's3://vent-data/serve/trade_monthly/';
+CREATE MATERIALIZED VIEW trade_monthly REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_monthly/';
 
 -- Names of traded products in Portuguese and English and their wider groups (SH6; SH4; SH2). Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_ncm AS SELECT * FROM 's3://vent-data/serve/trade_ncm.parquet';
+CREATE MATERIALIZED VIEW trade_ncm REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_ncm.parquet';
 
 -- Brazil's exports and imports since 1997 by month; customs office (port; airport; border); transport; product group and country. Filter on year. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_ports AS SELECT * FROM 's3://vent-data/serve/trade_ports/';
+CREATE MATERIALIZED VIEW trade_ports REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_ports/';
 
 -- Brazil's exports and imports since 1997 by month and product (NCM): kg; quantity; FOB dollars. 1000*usd/kg = average border price a tonne. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
-CREATE VIEW trade_products AS SELECT * FROM 's3://vent-data/serve/trade_products.parquet';
+CREATE MATERIALIZED VIEW trade_products REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/trade_products.parquet';
 
 -- Brazil's exports and imports since 1997 by month; state and country: kg and FOB dollars. Source: MDIC Comex Stat (Secex raw data). Licence: Brazilian federal open data (attribution).
 CREATE VIEW trade_states AS SELECT * FROM 's3://vent-data/serve/trade_states.parquet';
 
 -- The UK's trade since 2018 by month; product (6 digits) and country: pounds and kg. Source: HM Revenue & Customs. Licence: Open Government Licence v3.0.
-CREATE VIEW uk_trade AS SELECT * FROM 's3://vent-data/serve/uk_trade/';
+CREATE MATERIALIZED VIEW uk_trade REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/uk_trade/';
 
 -- The UK's trade by month and country since 2018. Source: HM Revenue & Customs. Licence: Open Government Licence v3.0.
 CREATE VIEW uk_trade_countries AS SELECT * FROM 's3://vent-data/serve/uk_trade_countries.parquet';
@@ -376,31 +376,31 @@ CREATE VIEW uk_trade_countries AS SELECT * FROM 's3://vent-data/serve/uk_trade_c
 CREATE VIEW us_banks AS SELECT * FROM 's3://vent-data/serve/us_banks.parquet';
 
 -- US GDP; income; spending; trade and prices by year since 1929; quarter since 1947 and month since 1959. In dollars; annual rates. Source: BEA (NIPA). Licence: US government work (public domain).
-CREATE VIEW us_bea_data AS SELECT * FROM 's3://vent-data/serve/us_bea_data.parquet';
+CREATE MATERIALIZED VIEW us_bea_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_bea_data.parquet';
 
 -- What each series of the US national accounts measures. Join us_bea_data on series_id. Source: BEA (NIPA). Licence: US government work (public domain).
-CREATE VIEW us_bea_series AS SELECT * FROM 's3://vent-data/serve/us_bea_series.parquet';
+CREATE MATERIALIZED VIEW us_bea_series REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_bea_series.parquet';
 
 -- Companies that report to the US SEC: name; tickers; exchange; industry code (SIC); place. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
-CREATE VIEW us_companies AS SELECT * FROM 's3://vent-data/serve/us_companies.parquet';
+CREATE MATERIALIZED VIEW us_companies REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_companies.parquet';
 
 -- The main lines of US listed companies' accounts by year and quarter since 2009: revenue; profit; cash flow; assets; debt. In dollars; companies that report in another currency are only in us_company_facts. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
-CREATE VIEW us_company_accounts AS SELECT * FROM 's3://vent-data/serve/us_company_accounts.parquet';
+CREATE MATERIALIZED VIEW us_company_accounts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_company_accounts.parquet';
 
 -- What each accounting concept in us_company_facts is. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
 CREATE VIEW us_company_concepts AS SELECT * FROM 's3://vent-data/serve/us_company_concepts.parquet';
 
 -- Every figure of US listed companies' reports since 2009; 55 million rows sorted by cik and concept: filter on cik. Source: US SEC (EDGAR, XBRL). Licence: US government work (public domain).
-CREATE VIEW us_company_facts AS SELECT * FROM 's3://vent-data/serve/us_company_facts.parquet';
+CREATE MATERIALIZED VIEW us_company_facts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_company_facts.parquet';
 
 -- Disasters the US declared since 1953 by county. Source: OpenFEMA. Licence: US government work (public domain).
 CREATE VIEW us_disasters AS SELECT * FROM 's3://vent-data/serve/us_disasters.parquet';
 
 -- US interest rates since 1954; exchange rates since 1971; industrial production; consumer credit and money stock. Source: Federal Reserve Board. Licence: US government work (public domain).
-CREATE VIEW us_fed_data AS SELECT * FROM 's3://vent-data/serve/us_fed_data.parquet';
+CREATE MATERIALIZED VIEW us_fed_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_fed_data.parquet';
 
 -- What each Federal Reserve Board series measures; its unit and frequency. Join us_fed_data on series_id. Source: Federal Reserve Board. Licence: US government work (public domain).
-CREATE VIEW us_fed_series AS SELECT * FROM 's3://vent-data/serve/us_fed_series.parquet';
+CREATE MATERIALIZED VIEW us_fed_series REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_fed_series.parquet';
 
 -- What the US government took in and spent each month since 2015 by tax and purpose. Rows with is_total sum the others. Source: US Treasury Fiscal Data. Licence: US government work (public domain).
 CREATE VIEW us_federal_budget AS SELECT * FROM 's3://vent-data/serve/us_federal_budget.parquet';
@@ -415,7 +415,7 @@ CREATE VIEW us_grain_cargoes AS SELECT * FROM 's3://vent-data/serve/us_grain_car
 CREATE VIEW us_grain_prices AS SELECT * FROM 's3://vent-data/serve/us_grain_prices.parquet';
 
 -- US soybeans; corn and wheat sold to each country week by week since 1999: shipped; and sold but not shipped. A week of season_turn has two rows: do not add their balances. Source: USDA FAS Export Sales. Licence: US government work (public domain).
-CREATE VIEW us_grain_sales AS SELECT * FROM 's3://vent-data/serve/us_grain_sales.parquet';
+CREATE MATERIALIZED VIEW us_grain_sales REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_grain_sales.parquet';
 
 -- Ships loading and due at US and Vancouver grain ports by week since 1995. Source: USDA AMS. Licence: US government work (public domain).
 CREATE VIEW us_grain_vessels AS SELECT * FROM 's3://vent-data/serve/us_grain_vessels.parquet';
@@ -424,13 +424,13 @@ CREATE VIEW us_grain_vessels AS SELECT * FROM 's3://vent-data/serve/us_grain_ves
 CREATE VIEW us_home_prices AS SELECT * FROM 's3://vent-data/serve/us_home_prices.parquet';
 
 -- US import tariff by product (HTS): general; special and other rates; and the duties added since 2018 (added_duty). marked_ended is only what the schedule says: what was really paid is in us_trade_monthly. Source: US International Trade Commission. Licence: US government work (public domain).
-CREATE VIEW us_import_tariffs AS SELECT * FROM 's3://vent-data/serve/us_import_tariffs.parquet';
+CREATE MATERIALIZED VIEW us_import_tariffs REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_import_tariffs.parquet';
 
 -- US consumer prices; unemployment; jobs by sector; pay and job openings by month since 1950; and each state's unemployment and jobs. Source: US Bureau of Labor Statistics. Licence: US government work (public domain).
-CREATE VIEW us_labor_data AS SELECT * FROM 's3://vent-data/serve/us_labor_data.parquet';
+CREATE MATERIALIZED VIEW us_labor_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_labor_data.parquet';
 
 -- What each BLS series measures; its unit; place and whether seasons are taken out. Join us_labor_data on series_id. Source: US Bureau of Labor Statistics. Licence: US government work (public domain).
-CREATE VIEW us_labor_series AS SELECT * FROM 's3://vent-data/serve/us_labor_series.parquet';
+CREATE MATERIALIZED VIEW us_labor_series REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_labor_series.parquet';
 
 -- People; births; deaths and migration by US state and county 2020-2025. Source: US Census Bureau. Licence: US government work (public domain).
 CREATE VIEW us_population AS SELECT * FROM 's3://vent-data/serve/us_population.parquet';
@@ -439,22 +439,22 @@ CREATE VIEW us_population AS SELECT * FROM 's3://vent-data/serve/us_population.p
 CREATE VIEW us_recalls AS SELECT * FROM 's3://vent-data/serve/us_recalls.parquet';
 
 -- Names of traded products by code of 2; 4 and 6 digits. Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_codes AS SELECT * FROM 's3://vent-data/serve/us_trade_codes.parquet';
+CREATE MATERIALIZED VIEW us_trade_codes REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_codes.parquet';
 
 -- US exports and imports since 2013 by month and country; with duty_usd and released_usd: duty over released is the average tariff. Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_countries AS SELECT * FROM 's3://vent-data/serve/us_trade_countries.parquet';
+CREATE MATERIALIZED VIEW us_trade_countries REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_countries.parquet';
 
 -- Country codes used in the US trade tables. Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_country_names AS SELECT * FROM 's3://vent-data/serve/us_trade_country_names.parquet';
+CREATE MATERIALIZED VIEW us_trade_country_names REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_country_names.parquet';
 
 -- US exports and imports since 2013 by month; product (10 digits) and country: dollars; quantity; duty charged. Tens of millions of rows sorted by code: filter on year and code; us_trade_products and us_trade_countries are smaller. Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_monthly AS SELECT * FROM 's3://vent-data/serve/us_trade_monthly/';
+CREATE MATERIALIZED VIEW us_trade_monthly REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_monthly/';
 
 -- US ports' codes and names (Schedule D). Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_port_names AS SELECT * FROM 's3://vent-data/serve/us_trade_port_names.parquet';
+CREATE MATERIALIZED VIEW us_trade_port_names REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_port_names.parquet';
 
 -- US exports and imports since 2013 by month; port; product (6 digits) and country; by sea and air. Filter on year. Source: US Census Bureau. Licence: US government work (public domain).
-CREATE VIEW us_trade_ports AS SELECT * FROM 's3://vent-data/serve/us_trade_ports/';
+CREATE MATERIALIZED VIEW us_trade_ports REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/us_trade_ports/';
 
 -- US exports and imports since 2013 by month and 6-digit product; the same codes as the first 6 digits of trade_products' ncm. Source: US Census Bureau. Licence: US government work (public domain).
 CREATE VIEW us_trade_products AS SELECT * FROM 's3://vent-data/serve/us_trade_products.parquet';
@@ -463,31 +463,31 @@ CREATE VIEW us_trade_products AS SELECT * FROM 's3://vent-data/serve/us_trade_pr
 CREATE VIEW us_treasury_yields AS SELECT * FROM 's3://vent-data/serve/us_treasury_yields.parquet';
 
 -- Farm commodities by country and marketing year since 1960: area; output; trade; use; stocks; with USDA's forecast. Source: USDA PSD. Licence: US government work (public domain).
-CREATE VIEW usda_psd AS SELECT * FROM 's3://vent-data/serve/usda_psd.parquet';
+CREATE MATERIALIZED VIEW usda_psd REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/usda_psd.parquet';
 
 -- Mine and refinery output; capacity and reserves by country; and US trade; use and prices; for some 90 minerals. value_text = the figure as printed. Source: USGS Mineral Commodity Summaries. Licence: US government work (public domain).
-CREATE VIEW usgs_minerals AS SELECT * FROM 's3://vent-data/serve/usgs_minerals.parquet';
+CREATE MATERIALIZED VIEW usgs_minerals REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/usgs_minerals.parquet';
 
 -- Countries of the World Bank's indicators: region; income group; currency. is_group marks regions. Source: World Bank WDI. Licence: CC BY 4.0.
-CREATE VIEW wdi_countries AS SELECT * FROM 's3://vent-data/serve/wdi_countries.parquet';
+CREATE MATERIALIZED VIEW wdi_countries REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/wdi_countries.parquet';
 
 -- Some 1500 indicators of every country by year since 1960: economy; people; health; schools; energy; environment. Source: World Bank WDI. Licence: CC BY 4.0.
-CREATE VIEW wdi_data AS SELECT * FROM 's3://vent-data/serve/wdi_data.parquet';
+CREATE MATERIALIZED VIEW wdi_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/wdi_data.parquet';
 
 -- What each World Bank indicator measures; its source. Join wdi_data on indicator_id. Source: World Bank WDI. Licence: CC BY 4.0.
 CREATE VIEW wdi_series AS SELECT * FROM 's3://vent-data/serve/wdi_series.parquet';
 
 -- Each weather station's day since 2020: highest; lowest and mean temperature; humidity; wind; pressure. 12600 stations; some 460 in Brazil. No rain. Sorted by station_id: filter on year and station_id. Source: NOAA NCEI (GHCNh). Licence: US government work (public domain).
-CREATE VIEW weather_station_days AS SELECT * FROM 's3://vent-data/serve/weather_station_days/';
+CREATE MATERIALIZED VIEW weather_station_days REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/weather_station_days/';
 
 -- Where NOAA's hourly weather stations are. Join weather_station_days on station_id. Source: NOAA NCEI (GHCNh). Licence: US government work (public domain).
-CREATE VIEW weather_stations AS SELECT * FROM 's3://vent-data/serve/weather_stations.parquet';
+CREATE MATERIALIZED VIEW weather_stations REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/weather_stations.parquet';
 
 -- Trade between every two countries by product (6 digits; 2017 list) and year since 2017: dollars and tonnes. 89 million rows sorted by hs6: filter on year and hs6. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
-CREATE VIEW world_trade AS SELECT * FROM 's3://vent-data/serve/world_trade/';
+CREATE MATERIALIZED VIEW world_trade REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/world_trade/';
 
 -- Names of the 6-digit products of world_trade. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
-CREATE VIEW world_trade_codes AS SELECT * FROM 's3://vent-data/serve/world_trade_codes.parquet';
+CREATE MATERIALIZED VIEW world_trade_codes REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/world_trade_codes.parquet';
 
 -- Country codes used in the world trade tables. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
 CREATE VIEW world_trade_country_names AS SELECT * FROM 's3://vent-data/serve/world_trade_country_names.parquet';
@@ -496,4 +496,4 @@ CREATE VIEW world_trade_country_names AS SELECT * FROM 's3://vent-data/serve/wor
 CREATE VIEW world_trade_pairs AS SELECT * FROM 's3://vent-data/serve/world_trade_pairs.parquet';
 
 -- Each country's exports and imports by product group (4 digits; 1992 list) and year since 1995. Source: CEPII (BACI). Licence: Etalab open licence 2.0 (attribution).
-CREATE VIEW world_trade_products AS SELECT * FROM 's3://vent-data/serve/world_trade_products.parquet';
+CREATE MATERIALIZED VIEW world_trade_products REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/world_trade_products.parquet';

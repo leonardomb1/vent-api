@@ -1,6 +1,6 @@
 """Writes vent's Grafana dashboard (the first argument) from the Prometheus jobs
 `vent`, `cloudflared` and `node`: service levels, the Cloudflare tunnel, traffic
-and errors, latency, every endpoint, capacity, cache and cost, callers and
+and errors, latency, every endpoint, capacity, cache and cost, the local copies, callers and
 budgets, the vent processes and the host.
 Grafana provisions it from /opt/monitoring/grafana/dashboards.
 Run with python3 -I.
@@ -345,6 +345,24 @@ def cost():
             f"topk(10, {total('vent_read_bytes_total', ANY, RANGE, 'endpoint')} > 0)", "bytes")
 
 
+def copies():
+    row("Local copies of the tables (materialized views)")
+    view = "max by (view)"
+    age = f"(time() - {view} (vent_store_checked_timestamp_seconds{{{VENT}}}))"
+    limit = f"{view} (vent_store_limit_seconds{{{VENT}}})"
+    off = "Not turned on"
+    stat("Oldest check", "Of all copies, the one whose source was checked longest ago, as a share of the age it may have. Past 100% queries of it read R2 again.",
+         f"max({age} / on(view) {limit})", "percentunit", w=5, decimals=0, none=off, thresholds=steps((GOOD, None), (WARN, 0.6), (CRIT, 1)))
+    stat("Copies in trouble", "Views whose last refresh failed, found the source unreachable or had no room on the disk, on the vent that refreshes.",
+         f'count(max by (view) (vent_store_view_outcome{{{VENT},outcome=~"failed|unreachable|skipped"}})) or 0 * count({limit})', "none", w=5, none=off, thresholds=steps((GOOD, None), (CRIT, 1)))
+    stat("Reads from copies", "Share of the files and folders queries read over the range that came from this server's disk rather than R2.",
+         ratio(total("vent_store_reads_total", VENT + ',from="copy"', RANGE), total("vent_store_reads_total", VENT, RANGE)), "percentunit", w=5, decimals=1, none=off,
+         thresholds=steps((CRIT, None), (WARN, 0.8), (GOOD, 0.95)))
+    stat("Copied", "Bytes fetched from R2 into copies over the range: what changed.", total("vent_store_copied_bytes_total", VENT, RANGE), "bytes", w=5, decimals=1, none=off)
+    stat("Refresher restarts", "Times the process that refreshes the copies ended and was started again over the range.",
+         f"{total('vent_store_restarts_total', VENT, RANGE)}", "short", w=4, decimals=0, none=off, thresholds=steps((GOOD, None), (WARN, 1)))
+
+
 def callers():
     row("Callers and budgets")
     t = lambda metric: total(metric, CALLER, RANGE, "caller")
@@ -410,6 +428,7 @@ latency()
 endpoints()
 capacity()
 cost()
+copies()
 callers()
 processes()
 host()
