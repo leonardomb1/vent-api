@@ -213,6 +213,27 @@ CREATE MATERIALIZED VIEW fires REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://ven
 -- Focus market expectations. Source: Banco Central do Brasil. Licence: Brazilian federal open data (attribution).
 CREATE VIEW focus AS SELECT * FROM 's3://vent-data/serve/focus.parquet';
 
+-- France's register of companies: every legal entity, open or closed, and every open sole trader (without a name): activity; size; age. Source: INSEE (Sirene). Licence: Licence Ouverte 2.0.
+CREATE MATERIALIZED VIEW france_companies REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/france_companies.parquet';
+
+-- Every open place of business in France: company; activity; staff; address and commune. Filter on department. Source: INSEE (Sirene). Licence: Licence Ouverte 2.0.
+CREATE MATERIALIZED VIEW france_establishments REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/france_establishments.parquet';
+
+-- The average price of each fuel in each French department by month since 2007. Source: Ministry of the Economy of France. Licence: Licence Ouverte 2.0.
+CREATE VIEW france_fuel_history AS SELECT * FROM 's3://vent-data/serve/france_fuel_history.parquet';
+
+-- What each fuel station in France charges now. Source: Ministry of the Economy of France. Licence: Licence Ouverte 2.0.
+CREATE VIEW france_fuel_prices AS SELECT * FROM 's3://vent-data/serve/france_fuel_prices.parquet';
+
+-- France's power by half-hour since 2012: use; what makes it; trade with its neighbours; CO2. Megawatts: average them. Source: RTE (éCO2mix). Licence: Licence Ouverte 2.0.
+CREATE VIEW france_power AS SELECT * FROM 's3://vent-data/serve/france_power.parquet';
+
+-- What homes; land and premises sold for in France, sale by sale, the last five years. eur_m2 is given for one home sold alone. No public page may list the sales. Source: DGFiP and Etalab (DVF). Licence: Licence Ouverte 2.0.
+CREATE MATERIALIZED VIEW france_property_sales REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/france_property_sales/';
+
+-- The public contracts of France's State, regions, cities and hospitals, small ones too: buyer; winner; amount. Add up share_eur of summable rows only. Source: decp.info. Licence: Licence Ouverte 2.0.
+CREATE MATERIALIZED VIEW france_public_contracts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/france_public_contracts.parquet';
+
 -- Mergers of black holes and neutron stars heard by LIGO; Virgo and KAGRA: masses in Suns; distance. Source: GWOSC. Licence: CC BY 4.0.
 CREATE VIEW gravitational_waves AS SELECT * FROM 's3://vent-data/serve/gravitational_waves.parquet';
 
@@ -257,6 +278,9 @@ CREATE MATERIALIZED VIEW municipal_economy REFRESH EVERY 1 MINUTE AS SELECT * FR
 
 -- Brazilian municipalities with state and IBGE regions; join key municipality_id. Source: IBGE localidades API. Licence: Brazilian federal open data (attribution).
 CREATE MATERIALIZED VIEW municipalities REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/municipalities.parquet';
+
+-- What the activity codes of Europe (NACE 2008 and 2025) mean, in English. Join on version and code: France adds a letter to the code. Source: Eurostat. Licence: reuse with the source credited.
+CREATE MATERIALIZED VIEW nace_activities REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/nace_activities.parquet';
 
 -- Norway's register of companies; associations; public bodies and sole traders: activity; staff; capital; bankruptcy. Source: Brønnøysundregistrene. Licence: NLOD 2.0.
 CREATE MATERIALIZED VIEW norway_companies REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/norway_companies.parquet';
