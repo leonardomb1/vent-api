@@ -234,6 +234,21 @@ CREATE MATERIALIZED VIEW france_property_sales REFRESH EVERY 1 MINUTE AS SELECT 
 -- The public contracts of France's State, regions, cities and hospitals, small ones too: buyer; winner; amount. Add up share_eur of summable rows only. Source: decp.info. Licence: Licence Ouverte 2.0.
 CREATE MATERIALIZED VIEW france_public_contracts REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/france_public_contracts.parquet';
 
+-- Germany's power hour by hour since 2015: use and what makes it, in megawatts. No prices. Source: Bundesnetzagentur (SMARD.de). Licence: CC BY 4.0.
+CREATE VIEW germany_power AS SELECT * FROM 's3://vent-data/serve/germany_power.parquet';
+
+-- Germany's power units added up by municipality; source; status and year of start. Source: Bundesnetzagentur (Marktstammdatenregister). Licence: Data licence Germany attribution 2.0.
+CREATE VIEW germany_power_by_municipality AS SELECT * FROM 's3://vent-data/serve/germany_power_by_municipality.parquet';
+
+-- Every unit that makes or stores power in Germany, from balcony panels to power stations: source; size; place; operator. Filter on source. Source: Bundesnetzagentur (Marktstammdatenregister). Licence: Data licence Germany attribution 2.0.
+CREATE MATERIALIZED VIEW germany_power_units REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/germany_power_units.parquet';
+
+-- Every road accident that hurt someone in Germany since 2016, on the map: month; hour; severity; who was in it. Whole country from 2020. Source: Statistische Ämter des Bundes und der Länder (Unfallatlas). Licence: Data licence Germany attribution 2.0.
+CREATE MATERIALIZED VIEW germany_road_accidents REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/germany_road_accidents.parquet';
+
+-- Temperature; rain and sun of each German state by month since 1881, beside the usual. Source: Deutscher Wetterdienst. Licence: CC BY 4.0.
+CREATE VIEW germany_weather AS SELECT * FROM 's3://vent-data/serve/germany_weather.parquet';
+
 -- Mergers of black holes and neutron stars heard by LIGO; Virgo and KAGRA: masses in Suns; distance. Source: GWOSC. Licence: CC BY 4.0.
 CREATE VIEW gravitational_waves AS SELECT * FROM 's3://vent-data/serve/gravitational_waves.parquet';
 
