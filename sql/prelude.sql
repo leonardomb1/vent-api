@@ -177,11 +177,26 @@ CREATE VIEW ember_electricity AS SELECT * FROM 's3://vent-data/serve/ember_elect
 -- Home loans; all loans and savings held by each bank's branches in each municipality by month since 2010; in reais; a loan counts where its branch is. Source: Banco Central ESTBAN. Licence: Brazilian federal open data (attribution).
 CREATE MATERIALIZED VIEW estban_real_estate REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/estban_real_estate.parquet';
 
+-- Who won Europe's public contracts since 2024, lot by lot: winner; amount in euros; bids. Add up only rows that are summable; frameworks repeat their ceiling. Source: TED (Publications Office of the EU). Licence: reuse with the source credited.
+CREATE MATERIALIZED VIEW eu_awards REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eu_awards/';
+
+-- Public tenders of the EU and its neighbours published in the EU's journal since 2024: buyer; what; estimated amount; deadline. Source: TED (Publications Office of the EU). Licence: reuse with the source credited.
+CREATE MATERIALIZED VIEW eu_tenders REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eu_tenders/';
+
 -- Each EU country's trade with countries outside the EU since 2018 by month and product (6 digits): euros and kg. Sorted by country: filter on year and country. Source: Eurostat (Comext). Licence: reuse with the source credited.
 CREATE MATERIALIZED VIEW eu_trade REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eu_trade/';
 
 -- Each EU country's trade with each country outside the EU by month since 2018; Eurostat's totals. Source: Eurostat (Comext). Licence: reuse with the source credited.
 CREATE VIEW eu_trade_countries AS SELECT * FROM 's3://vent-data/serve/eu_trade_countries.parquet';
+
+-- Europe's countries and regions side by side, 28 Eurostat datasets: prices; jobs; GDP; incomes; people; homes; energy; industry; debt; crime. Filter on dataset and series. Source: Eurostat. Licence: reuse with the source credited; EU EFTA and candidate countries only.
+CREATE MATERIALIZED VIEW eurostat_data REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eurostat_data/';
+
+-- The countries; regions (NUTS) and groups of countries of eurostat_data. Join on geo. Source: Eurostat. Licence: reuse with the source credited; EU EFTA and candidate countries only.
+CREATE MATERIALIZED VIEW eurostat_places REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/eurostat_places.parquet';
+
+-- What each series of eurostat_data measures, in words. Join on dataset and series. Source: Eurostat. Licence: reuse with the source credited; EU EFTA and candidate countries only.
+CREATE VIEW eurostat_series AS SELECT * FROM 's3://vent-data/serve/eurostat_series.parquet';
 
 -- What each Brazilian city grows and raises: crops; herds and animal products by year since 1974 (PAM and PPM). Source: IBGE SIDRA. Licence: Brazilian federal open data (attribution).
 CREATE VIEW farm_city AS SELECT * FROM 's3://vent-data/serve/farm_city/';
@@ -242,6 +257,36 @@ CREATE MATERIALIZED VIEW municipal_economy REFRESH EVERY 1 MINUTE AS SELECT * FR
 
 -- Brazilian municipalities with state and IBGE regions; join key municipality_id. Source: IBGE localidades API. Licence: Brazilian federal open data (attribution).
 CREATE MATERIALIZED VIEW municipalities REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/municipalities.parquet';
+
+-- Norway's register of companies; associations; public bodies and sole traders: activity; staff; capital; bankruptcy. Source: Brønnøysundregistrene. Licence: NLOD 2.0.
+CREATE MATERIALIZED VIEW norway_companies REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/norway_companies.parquet';
+
+-- Statistics Norway: consumer prices; homes; rents; people; work; pay; electricity; building costs; fish exports. Filter on dataset and series. Source: Statistics Norway. Licence: CC BY 4.0.
+CREATE VIEW norway_data AS SELECT * FROM 's3://vent-data/serve/norway_data.parquet';
+
+-- Norway's oil and gas fields: operator; discovery; what they held and what is left. Source: Norwegian Offshore Directorate. Licence: NLOD.
+CREATE VIEW norway_oil_fields AS SELECT * FROM 's3://vent-data/serve/norway_oil_fields.parquet';
+
+-- Who owns how much of each Norwegian oil and gas field today. Source: Norwegian Offshore Directorate. Licence: NLOD.
+CREATE VIEW norway_oil_owners AS SELECT * FROM 's3://vent-data/serve/norway_oil_owners.parquet';
+
+-- Oil; gas; NGL and condensate each Norwegian field produced a month since 1971. Source: Norwegian Offshore Directorate. Licence: NLOD.
+CREATE VIEW norway_oil_production AS SELECT * FROM 's3://vent-data/serve/norway_oil_production.parquet';
+
+-- Every exploration well off Norway: place; date; operator; what it found. Source: Norwegian Offshore Directorate. Licence: NLOD.
+CREATE VIEW norway_oil_wells AS SELECT * FROM 's3://vent-data/serve/norway_oil_wells.parquet';
+
+-- The municipalities; partner countries and power areas of norway_data. Join on region. Source: Statistics Norway. Licence: CC BY 4.0.
+CREATE VIEW norway_places AS SELECT * FROM 's3://vent-data/serve/norway_places.parquet';
+
+-- How full the reservoirs of Norway's power plants are, week by week since 1995, by power price area. Source: NVE. Licence: NLOD.
+CREATE VIEW norway_reservoirs AS SELECT * FROM 's3://vent-data/serve/norway_reservoirs.parquet';
+
+-- What each series of norway_data measures, and its unit. Join on dataset and series. Source: Statistics Norway. Licence: CC BY 4.0.
+CREATE VIEW norway_series AS SELECT * FROM 's3://vent-data/serve/norway_series.parquet';
+
+-- Every workplace in Norway: its company; activity; staff and municipality. Source: Brønnøysundregistrene. Licence: NLOD 2.0.
+CREATE MATERIALIZED VIEW norway_workplaces REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/norway_workplaces.parquet';
 
 -- ONS energy balance. Source: ONS. Licence: CC BY 4.0.
 CREATE VIEW ons_balance AS SELECT * FROM 's3://vent-data/serve/ons_balance.parquet';
