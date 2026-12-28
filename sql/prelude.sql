@@ -423,6 +423,18 @@ CREATE VIEW space_weather_days AS SELECT * FROM 's3://vent-data/serve/space_weat
 -- Kp index each three hours of the last week and forecast for three days. Source: NOAA Space Weather Prediction Center. Licence: US government work (public domain).
 CREATE VIEW space_weather_kp AS SELECT * FROM 's3://vent-data/serve/space_weather_kp.parquet';
 
+-- Spain's statistics institute, down to municipalities: prices; homes; rents; people; work; companies; hotels; tourists; pay; incomes. Filter on dataset and series. Source: INE (Spain). Licence: CC BY 4.0.
+CREATE VIEW spain_data AS SELECT * FROM 's3://vent-data/serve/spain_data.parquet';
+
+-- The average price of each fuel in each Spanish province on the 15th of each month since 2015. Source: Ministerio para la Transición Ecológica y el Reto Demográfico. Licence: reuse with source and date credited; figures unaltered.
+CREATE VIEW spain_fuel_history AS SELECT * FROM 's3://vent-data/serve/spain_fuel_history.parquet';
+
+-- What each fuel station in Spain charges now, with its brand. Source: Ministerio para la Transición Ecológica y el Reto Demográfico. Licence: reuse with source and date credited; figures unaltered.
+CREATE VIEW spain_fuel_prices AS SELECT * FROM 's3://vent-data/serve/spain_fuel_prices.parquet';
+
+-- The series of spain_data: what each dataset holds, how far it reaches and how fine it goes. Join on dataset and series. Source: INE (Spain). Licence: CC BY 4.0.
+CREATE VIEW spain_series AS SELECT * FROM 's3://vent-data/serve/spain_series.parquet';
+
 -- 120 thousand stars: name; constellation; brightness; distance in light years; type. Source: HYG database (David Nash). Licence: CC BY-SA 4.0 (share alike).
 CREATE VIEW stars AS SELECT * FROM 's3://vent-data/serve/stars.parquet';
 
