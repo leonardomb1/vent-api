@@ -4,17 +4,15 @@
 -- annual and quarterly filing dates. Use the CNPJ with
 -- companies/<cnpj>/statements.
 
--- Words in the company's name, or its CNPJ (with or without punctuation).
+-- Words in the company's name, with or without accents, or its CNPJ (with or
+-- without punctuation).
 PARAM q STRING;
 -- How many companies to answer.
 PARAM n INT DEFAULT 20;
 
-SELECT cnpj, max(cvm_code) AS cvm_code, max(company) AS company,
-       max(CASE WHEN filing = 'DFP' THEN ref_date END) AS latest_annual,
-       max(CASE WHEN filing = 'ITR' THEN ref_date END) AS latest_quarterly
-FROM 's3://vent-data/serve/cvm_statements.parquet'
-WHERE ref_date >= current_date - INTERVAL 2 YEAR
-  AND (upper(company) LIKE '%' || upper($q) || '%' OR cnpj = translate($q, './- ', ''))
-GROUP BY cnpj
+SELECT cnpj, cvm_code, company, latest_annual, latest_quarterly
+FROM 's3://vent-data/serve/cvm_companies.parquet'
+WHERE greatest(COALESCE(latest_annual, latest_quarterly), COALESCE(latest_quarterly, latest_annual)) >= current_date - INTERVAL 2 YEAR
+  AND (upper(strip_accents(company)) LIKE '%' || upper(strip_accents($q)) || '%' OR cnpj = translate($q, './- ', ''))
 ORDER BY company
 LIMIT $n;

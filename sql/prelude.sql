@@ -129,6 +129,9 @@ CREATE MATERIALIZED VIEW cnpj_partners_by_name REFRESH EVERY 1 MINUTE AS SELECT 
 -- Monthly average price of 70 commodities since 1960: oil; gas; coal; metals; grains; coffee; sugar; meat; timber; fertilizers. In dollars of the time. Source: World Bank (Pink Sheet). Licence: CC BY 4.0.
 CREATE MATERIALIZED VIEW commodity_prices REFRESH EVERY 1 MINUTE AS SELECT * FROM 's3://vent-data/serve/commodity_prices.parquet';
 
+-- Companies that file statements with CVM: CNPJ; name; the dates of their latest annual and quarterly filings. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
+CREATE VIEW cvm_companies AS SELECT * FROM 's3://vent-data/serve/cvm_companies.parquet';
+
 -- CVM fund class providers: Investment fund registry. Source: CVM. Licence: Brazilian federal open data (ODbL per dataset).
 CREATE VIEW cvm_fund_class_providers AS SELECT * FROM 's3://vent-data/serve/cvm_fund_class_providers.parquet';
 
