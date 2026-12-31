@@ -1,0 +1,25 @@
+# The answers the vents of this API share (vent http --cache-shared), kept in memory
+# only: losing them costs a query each. On loopback, as the connection is plain TCP;
+# its user and password are in secrets/valkey.acl, made by deploy/valkey/setup.sh.
+name: vent-valkey
+
+services:
+  valkey:
+    image: valkey/valkey:9.2.2-alpine
+    container_name: vent-valkey
+    restart: unless-stopped
+    user: '1000:1000'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    command: >-
+      valkey-server --save '' --appendonly no --maxmemory 1gb --maxmemory-policy allkeys-lru
+      --aclfile /etc/valkey/users.acl --io-threads 2
+    volumes:
+      - ../../secrets/valkey.acl:/etc/valkey/users.acl:ro
+    ports:
+      - '127.0.0.1:56379:6379'
+    mem_limit: 1300m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}

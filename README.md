@@ -19,18 +19,21 @@ snapshots on Cloudflare R2.
 
 Not in git, and needed to run it:
 
-- `bin/vent`: `vent-x86_64-linux` of a [vent release](https://github.com/leonardomb1/vent/releases), now v0.3.1 (v0.3.1 or newer, for `--mcp-name`). `~/bin/basalt` is also needed.
+- `bin/vent`: `vent-x86_64-linux` of a [vent release](https://github.com/leonardomb1/vent/releases), now v0.4.0 (or newer, for `--cache-shared`). `~/bin/basalt` is also needed.
 - `secrets/` (mode 700): `reader.env` (R2 read-only keys), `keys.txt` (callers and
-  their budgets), `admin.token`, `cloudflared.token`, and the callers' own keys.
+  their budgets), `admin.token`, `cloudflared.token`, `valkey.password` and
+  `valkey.acl` (made by `deploy/valkey/setup.sh`), and the callers' own keys.
 - `usage/` (what each caller has spent) and `logs/`.
 
 Requests go Cloudflare tunnel → Caddy on 127.0.0.1:50205 → vent on 50203 and
-50204. All of them start on boot: the vents as systemd user services, the other two
-as Docker containers.
+50204, which share their answers through a Valkey on 127.0.0.1:56379 and go on without
+it when it is down. All of them start on boot: the vents as systemd user services, the
+others as Docker containers.
 
     deploy/restart.sh
     deploy/caddy/run.sh
     deploy/cloudflared/run.sh
+    deploy/valkey/setup.sh
     systemctl --user status 'vent@*'
 
 How to change things here: [CONTRIBUTING.md](CONTRIBUTING.md).
